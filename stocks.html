@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個股總覽 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+  --amber:#9c7a2e;
+  --amber-soft:#f6ecd9;
+  --blue:#3a5f8a;
+  --blue-soft:#e6ecf2;
+  --gray:#8a8378;
+  --gray-soft:#ece8e0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+.pagehead{
+  max-width:1000px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+.pagehead .lead{
+  margin-top:18px;
+  font-size:16px;
+  color:var(--ink-soft);
+  max-width:760px;
+}
+
+/* === jump nav === */
+.jumpnav{
+  max-width:1000px; margin:0 auto 48px;
+  padding:0 32px;
+  display:flex; flex-wrap:wrap; gap:1px;
+  border:1px solid var(--ink);
+}
+.jumpnav a{
+  flex:1; min-width:140px;
+  text-align:center;
+  padding:12px 10px;
+  text-decoration:none;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  border-right:1px solid var(--line);
+  color:var(--ink);
+  transition:background .15s;
+}
+.jumpnav a:last-child{border-right:none;}
+.jumpnav a:hover{background:var(--paper2);}
+.jumpnav a .dot{
+  display:inline-block; width:8px; height:8px; border-radius:50%;
+  margin-right:6px; vertical-align:middle;
+}
+.jumpnav a.t1 .dot{background:var(--green);}
+.jumpnav a.t2 .dot{background:var(--amber);}
+.jumpnav a.t3 .dot{background:var(--blue);}
+.jumpnav a.t4 .dot{background:var(--gray);}
+
+main{max-width:1000px; margin:0 auto; padding:0 32px 80px;}
+
+/* === tier section === */
+.tier-section{
+  padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.tier-section:first-child{border-top:none;}
+.tier-section-head{
+  display:flex; align-items:flex-start; gap:20px;
+  margin-bottom:28px;
+}
+.tier-roman{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:48px;
+  line-height:1;
+  min-width:60px;
+}
+.t1 .tier-roman{color:var(--green);}
+.t2 .tier-roman{color:var(--amber);}
+.t3 .tier-roman{color:var(--blue);}
+.t4 .tier-roman{color:var(--gray);}
+.tier-section-head h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:22px;
+  margin-bottom:6px;
+}
+.tier-section-head .tier-desc{
+  font-size:14px; color:var(--ink-soft);
+  max-width:640px;
+}
+.tier-section-head .tier-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  margin-bottom:6px;
+}
+.t1 .tier-label{color:var(--green);}
+.t2 .tier-label{color:var(--amber);}
+.t3 .tier-label{color:var(--blue);}
+.t4 .tier-label{color:var(--gray);}
+
+/* === stock cards === */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+  gap:0;
+  border:1px solid var(--ink);
+}
+.stock-card{
+  padding:24px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.card-grid .stock-card:nth-last-child(-n+2){border-bottom:none;}
+.card-grid .stock-card:nth-child(odd):last-child{border-bottom:none;}
+@media (max-width:680px){
+  .card-grid{grid-template-columns:1fr;}
+  .stock-card{border-right:none;}
+  .card-grid .stock-card:last-child{border-bottom:none;}
+}
+.stock-card .badge{
+  display:inline-block;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px;
+  padding:2px 8px;
+  border:1px solid currentColor;
+  margin-bottom:12px;
+}
+.stock-card.t1 .badge{color:var(--green);}
+.stock-card.t2 .badge{color:var(--amber);}
+.stock-card.t3 .badge{color:var(--blue);}
+.stock-card.t4 .badge{color:var(--gray);}
+.stock-card .sname{
+  font-family:'Source Serif 4', serif;
+  font-size:20px; font-weight:700;
+}
+.stock-card .scode{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--ink-soft); font-size:13px; margin-left:8px;
+}
+.stock-card .field{margin:14px 0;}
+.stock-card .field .fl{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px;
+  color:var(--ink-soft); margin-bottom:4px;
+}
+.stock-card .field .fv{font-size:13.5px; line-height:1.75;}
+.stock-card .warn{
+  margin-top:14px;
+  font-size:12.5px; color:var(--terra);
+  border-left:2px solid var(--terra);
+  background:var(--terra-soft);
+  padding:10px 12px;
+  line-height:1.7;
+}
+.stock-card .warn .wl{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px;
+  margin-bottom:4px; display:block;
+}
+
+/* pending card */
+.pending-card{
+  border:1px dashed var(--gray);
+  padding:24px;
+  margin-top:24px;
+  display:flex; align-items:center; gap:20px;
+  flex-wrap:wrap;
+}
+.pending-card .sname{
+  font-family:'Source Serif 4', serif;
+  font-size:18px; font-weight:700; color:var(--gray);
+}
+.pending-card .scode{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--gray); font-size:12px; margin-left:6px;
+}
+.pending-card p{font-size:13px; color:var(--ink-soft); margin:0;}
+.pending-card .badge{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px;
+  color:var(--gray); border:1px solid var(--gray);
+  padding:2px 8px;
+}
+
+/* === note box (page-level) === */
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:0 0 40px;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.pager{
+  max-width:1000px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+.pager .next{margin-left:auto;}
+
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="index.html#chain">供應鏈地圖</a>
+  <a href="stocks.html" class="current">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">個股總覽 — 17檔個股 + 1檔待補充</div>
+  <h1>誰在做什麼？依 TGV 關聯度分四級</h1>
+  <p class="lead">
+    多數被市場稱為「玻璃基板概念股」的公司，其實際成長動能主要來自 CoWoS、SoIC、LEAP、
+    ABF 超級循環等鄰近但不同的技術路徑。以下依「與 TGV/玻璃基板的實際關聯強度」分為四級，
+    每檔個股皆標註角色、受惠純度與時程，並在容易混淆的標的上加註「概念釐清」。
+  </p>
+</div>
+
+<div class="jumpnav">
+  <a class="t1" href="#tier1"><span class="dot"></span>第一級 · 直接相關</a>
+  <a class="t2" href="#tier2"><span class="dot"></span>第二級 · 未來方向</a>
+  <a class="t3" href="#tier3"><span class="dot"></span>第三級 · 路徑不同</a>
+  <a class="t4" href="#tier4"><span class="dot"></span>第四級 · 間接關聯</a>
+</div>
+
+<main>
+
+  <div class="note-box">
+    <div class="label">如何使用本頁</div>
+    <p>
+      每張卡片的「受惠純度」欄位是本網站的核心——它回答的不是「這檔股票好不好」，
+      而是「這檔股票的成長故事，跟玻璃基板/TGV本身有多直接的關係」。
+      一檔股票可以同時是「本業極強」與「TGV關聯度低」，兩者並不矛盾，但代表你買進的理由應該是哪一個。
+    </p>
+  </div>
+
+  <!-- ============ TIER 1 ============ -->
+  <section class="tier-section t1" id="tier1">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">I</div>
+      <div>
+        <div class="tier-label">TIER 01 · 核心受惠</div>
+        <h2>TGV / 玻璃基板直接相關</h2>
+        <p class="tier-desc">
+          一手資料中直接做 TGV 製程設備、檢測，或基板本身已使用玻璃材料並進入認證/樣品階段的標的。
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="stock-card t1">
+        <div class="badge">TIER I</div>
+        <div><span class="sname">蔚華科</span><span class="scode">3055</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">非破壞性 TGV 雷射改質檢測系統(SP8000G)，覆蓋雷射改質→蝕刻成孔→金屬化全製程；解析度0.5μm，可量測孔徑/真圓度/側壁粗糙度Ra，亦可延伸應用於CPO晶片凹槍檢測。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">核心受惠——目前唯一直接做TGV檢測設備的標的，卡在「雷射成孔」與「化學蝕刻」之間的關鍵檢測站，與AOI檢測(蝕刻後)形成互補。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">產品已推出；客戶導入時程與訂單狀況待補充。</div>
+        </div>
+      </div>
+
+      <div class="stock-card t1">
+        <div class="badge">TIER I</div>
+        <div><span class="sname">東捷</span><span class="scode">8064</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">FOPLP一站式設備供應商，技術涵蓋RDL製程、玻璃載板切割(TGV)及修補，AOI自動光學檢測+雷射應用，為群創等客戶提供一站式解決方案。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">核心受惠——目前一手資料中關聯度最直接的設備商之一，是除蔚華科外唯一明確將「TGV」與設備直接掛鉤的標的，且直接連結群創FOPLP供應鏈。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">今年以來股價漲幅150.53%，當季營收年增30.3%。</div>
+        </div>
+      </div>
+
+      <div class="stock-card t1">
+        <div class="badge">TIER I</div>
+        <div><span class="sname">群創</span><span class="scode">3481</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">FOPLP面板級封裝，利用G3.5玻璃基板進行異質整合；Chip-First製程已於2025Q2量產，月產量自約400萬顆成長至超過4,000萬顆；RDL與TGV技術仍在客戶認證階段。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">中——已放量部分(Chip-First)與TGV是不同技術，TGV/RDL仍在客戶認證階段，受限產能規模對整體營收貢獻仍相對有限。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">Chip-First 2025Q2量產持續成長；TGV/RDL時程未明。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          FOPLP月產4,000萬顆的成長動能主要來自Chip-First製程，與本網站核心主題TGV屬不同技術路徑；
+          2025年本業仍虧損(營業淨損-41.6億)，獲利主要來自連售三廠房(含售予日月光投控148.5億)，
+          累計可望認列售廠總獲利達197.59億(貢獻EPS約2.47元)。預估2026營收2664.3億(YoY+17.5%)，稅後EPS 1.86元。
+        </div>
+      </div>
+
+      <div class="stock-card t1">
+        <div class="badge">TIER I</div>
+        <div><span class="sname">正達</span><span class="scode">3149</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">玻璃精密加工大廠，FOPLP玻璃應用：封裝端TGV採「熱成型(Re-Flow)」一次成型加工開孔，取代傳統雷射鑽孔，主張可解決雷射鑽孔良率過低、高成本問題；載板端已成功進入FOPLP供應鏈，開始正式樣品出貨；本業為Apple Trackpad玻璃(約70%份額，累計出貨1.98億片)、車用3D曲面玻璃、智能建築玻璃。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">TGV技術路線獨特(熱成型vs雷射鑽孔/蝕刻)，且已有具體專利佈局；載板樣品已出貨，是目前少數對TGV有明確差異化技術主張的公司。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">FOPLP載板樣品出貨中，規模化時程未明。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          公司財務嚴重虧損且持續惡化：2025Q1 EPS為-0.78元，累積虧損(保留盈餘)已達-9.67億元，
+          每股淨值僅9.76元持續下滑。FOPLP/TGV仍處樣品階段未貢獻顯著營收，本業(Trackpad/車用玻璃)才是目前營收主力。
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TIER 2 ============ -->
+  <section class="tier-section t2" id="tier2">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">II</div>
+      <div>
+        <div class="tier-label">TIER 02 · 官方確認方向</div>
+        <h2>玻璃基板為「官方確認的未來方向」，目前營收主力是鄰近技術</h2>
+        <p class="tier-desc">
+          公司已公開承認布局玻璃基板/CoPoS，但目前營收主力來自 ABF 超級循環 / CoWoS 等鄰近技術，
+          管理層措辭普遍保守(「未來方向」、「隨製程推進」)。
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="stock-card t2">
+        <div class="badge">TIER II</div>
+        <div><span class="sname">欣興</span><span class="scode">3037</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">IC載板龍頭，ASIC市占率超過70%，GPU載板亦領先；Intel Glass Core研發夥伴，已與NVIDIA、各大CSP廠協同開發，投入百億建置實驗產線。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(ABF超級循環)為主力——2026稼動率約90%、產能年增率約40%、LTA已涵蓋光復二與楊梅二未來80-90%產能(合約期五年)；高階ABF市場已收斂至欣興與IBIDEN兩大供應商。Glass Core官方定調為「未來重要技術方向」但「短期內尚不足以大規模取代ABF」。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">ABF超級循環2026持續強勁(1Q26 EPS 3.28元創13季新高)；Glass Core時程未明確，管理層用詞保守。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          2026/6/9管理層親口表示：Glass Core「相關技術仍需長時間驗證與共同開發，短期內尚不足以大規模取代現有ABF技術平台」。
+          欣興目前的成長故事本質上是「ABF產業集中化+AI需求」，與市場部分「欣興=玻璃基板領頭羊」的敘事有落差。
+          延伸發現：上游T-Glass、CCL、鑽針等高階載板材料供應吃緊，也波及欣興本業(可連結富喬Low CTE玻纖布訂單外溢)。
+        </div>
+      </div>
+
+      <div class="stock-card t2">
+        <div class="badge">TIER II</div>
+        <div><span class="sname">南電</span><span class="scode">8046</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">ABF載板二哥，同樣受惠ABF景氣循環初期、AI需求volume growth + 漲價。1Q26毛利率15.8%、營益率12.1%皆優於市場共識；2Q26營收上修至136.5億(QoQ+22%)，毛利率上看18%。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(ABF)為主力，與欣興同屬「ABF超級循環」敘事；玻璃基板列觀察名單，未見具體布局描述。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">ABF 2026強勁，2026F EPS 12.85元、2027F EPS 26.26元；玻璃基板時程未明。</div>
+        </div>
+      </div>
+
+      <div class="stock-card t2">
+        <div class="badge">TIER II</div>
+        <div><span class="sname">志聖</span><span class="scode">2467</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">半導體設備(CoWoS/SoIC/WMCM/CoPoS生態系，毛利率約48%)+PCB濕製程設備(子公司創峰)。CoPoS是台積電玻璃基板路線(與Corning合作)代號。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(CoWoS拉貨潮)強勁——預估2026/2027年半導體營收占比仍達45%以上；CoPoS為「隨製程推進至...下，志聖將持續扮演重點角色」的未來角色，措辭仍屬未來式。PCB業務(高深寬比/鑽孔需求提升)與大尺寸載板趨勢有間接工程邏輯關聯。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">1Q26營收QoQ+29.5%、YoY+72.8%，自結EPS 3.06元；2026/2027F EPS 15.07/21.01元。CoPoS具體營收貢獻時程未明。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          原描述「真空壓膜機解決玻璃+ABF熱應力翹曲」在最新法人報告中未直接證實；志聖核心成長故事是CoWoS設備供需(供應鏈集中度高)，CoPoS是其中「隨製程推進」的一個未來選項。
+        </div>
+      </div>
+
+      <div class="stock-card t2">
+        <div class="badge">TIER II</div>
+        <div><span class="sname">景碩</span><span class="scode">3189</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">ABF載板三哥，CPU載板主要供應商(Nvidia為主要客戶)，預期2H26 CPU載板市占率有望過半。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(ABF/CPU載板)強勁且持續上修——2Q26漲價效應持續，毛利率QoQ+3.8ppts至25.0%，稼動率提升至90%、2H26接近滿載；資本支出今年80億、明年100億，產能規劃擴增至2029年月8000萬片(長約客戶支援融資)。這份法人報告完全未提及玻璃基板/TGV。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">2027F EPS 19.87元；玻璃基板時程未明。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          比欣興更保守——連「Glass Core研發夥伴」這類官方確認的未來布局描述都尚未出現在公開資料中，
+          純粹是ABF載板龍頭集中化趨勢的受惠者。
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TIER 3 ============ -->
+  <section class="tier-section t3" id="tier3">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">III</div>
+      <div>
+        <div class="tier-label">TIER 03 · 路徑不同</div>
+        <h2>先進封裝大趨勢受惠，與 TGV 技術路徑不同</h2>
+        <p class="tier-desc">
+          受惠於 CoWoS / SoIC / LEAP / FOPLP 等先進封裝趨勢，本業通常強勁且持續上修，
+          但核心成長動能與 TGV/玻璃基板本身無直接關聯。
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="stock-card t3">
+        <div class="badge">TIER III</div>
+        <div><span class="sname">弘塑</span><span class="scode">3131</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">CoWoS濕製程設備龍頭，在台積電市占約50%、在日月光/矽品市占近100%；下一階段成長引擎為SoIC(與CPO相關，設備ASP達150-200萬美元)+Panel-level packaging(310×310→510×515→600×600mm，ASP約CoWoS設備3倍)。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業強勁，但核心成長動能(SoIC)與TGV是不同技術路徑(SoIC是晶片堆疊技術)；Panel-level packaging與玻璃基板供應鏈有重疊但2027才認列營收，且仍是客戶研發線階段。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">2026-2028營收CAGR預估28%；Panel-level packaging設備2H26出貨(研發線)→2027營收認列。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          市場上「弘塑=GCS化學蝕刻龍頭/藥水綁機台」的敘事，在一手法人報告中未獲直接證實；
+          公司2026-2028真正的成長引擎是SoIC(CPO相關但非TGV)。
+        </div>
+      </div>
+
+      <div class="stock-card t3">
+        <div class="badge">TIER III</div>
+        <div><span class="sname">日月光投控</span><span class="scode">3711</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">封測龍頭，LEAP(Leading edge advanced packaging)/類CoWoS先進封裝為主力成長引擎；面板級封裝已建置全自動化試產線供客戶驗證，預期2027年小規模量產；CPO仍處非常早期階段。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(LEAP/CoWoS)極強且持續上修——1Q26 ATM業務營收1,124億(+21.5%YoY)，毛利率20.1%顯著優於市場預期；但與TGV/玻璃基板屬不同技術路徑。面板級封裝(時程與GCS相近)仍在試產驗證階段。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">LEAP 2026貢獻35億美元(原估32億上修)→2027至少54.4億美元；面板級封裝2027小量產(觀察指標)。2026F EPS 16.56元、2027F EPS 22.33元。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          原先「體量稀釋、受惠有限」的描述不準確——日月光本業(LEAP)成長動能強勁且持續上修，
+          只是這個成長故事的主角是LEAP/CoWoS，不是TGV。面板級封裝是真正與本網站主題相關但仍早期的部分。
+        </div>
+      </div>
+
+      <div class="stock-card t3">
+        <div class="badge">TIER III</div>
+        <div><span class="sname">辛耘</span><span class="scode">3583</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">半導體設備代理(占營收約50%)+自製濕製程/暫時性貼合剝離(TBDB)/烘烤設備(占41%)+12吋晶圓再生(占9%)；主要客戶台積電、日月光、超豐、頎邦、Amkor。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業(先進封裝設備整合趨勢)強勁——需求端能見度達8個月，成長動能來自SoIC、OSAT擴產(切入客戶中壢新廠)、IDM潛在擴充，與TGV/玻璃基板無直接關聯。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">1Q26營收+10.9%YoY，EPS 4.14元優於預期；2026F EPS 19.59元、2027F EPS 28.56元。2027-2028成長動能來自SoIC/美系封測廠/IDM。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          原供應鏈地圖將辛耘列為「濕製程清洗(TGV相關)」，但法說資料未提及TGV/玻璃基板/GCS，
+          公司成長故事與弘塑、日月光相似，屬「先進封裝設備」廣義受惠，非TGV專屬。
+          另需留意：5/8公告發行CB3/4合計約30億，用於償還銀行借款、充實營運資金、資本支出。
+        </div>
+      </div>
+
+      <div class="stock-card t3">
+        <div class="badge">TIER III</div>
+        <div><span class="sname">牧德</span><span class="scode">3563</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">PCB AOI檢測龍頭，客戶包括勝宏、鵬鼎、欣興等(2026盲孔檢查機放量，孔徑縮小至75-50mu以下)；半導體CoWoS檢測新動能，與日月光集團深度綁定(日月光2026/27年CoWoS月產能年增400%/60%)，晶圓檢測儀已通過認證且速度優於美商30%。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">本業強勁(PCB AOI+CoWoS檢測雙引擎)，但與TGV/玻璃基板無直接關聯——PCB盲孔檢測是ABF載板供應鏈一環(間接連結欣興ABF超級循環)，半導體檢測是CoWoS/日月光生態系。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">2026/27年營收45.9/65.1億(+44%/+42%)，EPS 25.22/42.82元(+60%/+70%)，毛利率62.1%；半導體營收占比2026年14%→2027年躍升至61%。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          原供應鏈地圖將牧德列為「透明玻璃AOI檢測(TGV相關)」，但法說資料完全未提及玻璃透明檢測或TGV，
+          牧德的AOI業務對象是PCB載板(欣興等)與CoWoS晶圓檢測，非玻璃基板。
+        </div>
+      </div>
+
+      <div class="stock-card t3">
+        <div class="badge">TIER III</div>
+        <div><span class="sname">力成</span><span class="scode">6239</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">FOPLP技術獲博通、超微(AMD)等大廠力挺，並延伸至CPO與AI晶片應用；產品比重IC封裝63%、IC測試14%、模組加工10%、晶圓級測試與封裝13%。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">中——FOPLP/CPO與TGV技術路徑需進一步釐清(呼應群創案例：FOPLP本身用玻璃基板做載體，但TGV(玻璃通孔)技術通常是另一階段)；目標2027年前量產。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">當季營收75.75億，累計成長率36.20%，EPS累計2.50元；FOPLP+CPO目標2027前量產。</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ TIER 4 ============ -->
+  <section class="tier-section t4" id="tier4">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">IV</div>
+      <div>
+        <div class="tier-label">TIER 04 · 間接關聯</div>
+        <h2>材料面廣泛受惠，非 TGV 專屬</h2>
+        <p class="tier-desc">
+          基本面通常紮實，受惠於 AI 伺服器材料升級的大趨勢，但與 TGV/GCS 本身的關聯是間接的——
+          這類標的的價值在於「材料端供需」，不在於「玻璃基板放量」。
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="stock-card t4">
+        <div class="badge">TIER IV</div>
+        <div><span class="sname">台玻</span><span class="scode">1802</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">Low DK/Low CTE玻纖布廠商，全台唯一量產Low DK玻纖布廠商；已打入NVIDIA供應鏈，產能滿載、訂單排至2027；董事會通過投資22.5億新建TD紗廠，高階Low DK產線由4條擴增至12條，目標市占率20-25%→40-45%(全球第二大，僅次日東紡)。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">材料端廣泛受惠(AI伺服器材料升級大趨勢)，且已有具體客戶與產能數據佐證；玻璃核心基板(GCS)本身仍待評估，尚未切入TGV核心製程——公司在玻璃基板/先進封裝領域亦有布局(搭CoPoS題材)，但此線索來源較單薄，建議列為待查證。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">第一批高階Low DK產線2025年底-2026Q1已投入營運，剩餘產線2026年底前全數到位；供需失衡預計延續至2027H2。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          連續4年未發放股利，每股淨值僅16.37元，股價淨值比偏高。
+          實質受惠來自玻纖布材料端，與玻璃核心基板(GCS)本身是兩件事，常被市場混為一談。
+        </div>
+      </div>
+
+      <div class="stock-card t4">
+        <div class="badge">TIER IV</div>
+        <div><span class="sname">富喬</span><span class="scode">1815</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">兩種玻纖布產品線：(1) Low CTE玻纖布(FLE)——應用於IC晶片載板，全球高階玻纖布產能由日東紡主導(占80%以上)，其T-glass訂單外溢使富喬受惠；(2) Low Dk玻纖布(FLD1/FLD2)——主要用於AI伺服器高階板材(Nvidia Vera Rubin用板、Google TPU v8皆有望採用)，二代布單價較一代布高約4倍以上。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">基本面紮實，但成長動能主要來自AI伺服器材料整體升級大趨勢，與TGV/GCS本身關聯度為間接——Low CTE產品與IC載板(欣興/南電)供應鏈有訂單外溢的具體連結，但Low Dk產品對應的是伺服器板材升級，與玻璃基板主題本身關聯度更低。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">2026/2027營收估105.2/185.8億(YoY+76.1%/+76.7%)，EPS 4.56/8.57元；2026出貨量逐季成長，供需緊缺預計延續2-3年。</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 設備端補充 (雷科/悅城) ============ -->
+  <section class="tier-section t1" id="equip">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">+</div>
+      <div>
+        <div class="tier-label">設備端補充 · TGV前段製程</div>
+        <h2>雷射成孔與玻璃薄化：進度落後但角色明確的兩家</h2>
+        <p class="tier-desc">
+          這兩家的TGV相關產品線是真實存在的，但進度、資料完整度都不如蔚華科/東捷，歸入第一級但需特別留意進度落差。
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="stock-card t1">
+        <div class="badge">設備 · 成孔</div>
+        <div><span class="sname">雷科</span><span class="scode">6207</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">雷射設備廠，產品線涵蓋TSV矽通孔鑽孔(氮化鋁基板)、ABF複合材料精密切割、晶圓雷射修阻/開槽；TGV設備為玻璃鑽孔製程，主要ABF夾玻璃設計，因應Glass Core上下層導電之鑽孔需求，已送台灣、日本客戶認證(簽NDA，需6M26後才能確認進度)。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">設備端，但公司自承TGV「配合客戶開發，進度稍微不如預期」；相較TSV(氮化鋁基板，進度相對慢)，台灣載板廠TGV進度較快。技術瓶頸包括玻璃容易破、速度慢、需快速打洞。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">TGV認證中，6M26後才有更新；2026年設備營收(不含TGV/清針機等新專案)預估年增30%，毛利率33%。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 概念釐清</span>
+          官網產品目錄顯示公司雷射應用範圍廣(被動元件/半導體/PCB/光電皆有)，TGV只是眾多應用之一，
+          且公司自己承認「進度稍微不如預期」——與蔚華科、東捷相比，雷科的TGV進度是落後的。
+        </div>
+      </div>
+
+      <div class="stock-card t1">
+        <div class="badge">設備 · 前處理</div>
+        <div><span class="sname">悅城</span><span class="scode">6405</span></div>
+        <div class="field">
+          <div class="fl">角色</div>
+          <div class="fv">光電玻璃薄化廠，核心技術為TFT-LCD/OLED玻璃基板化學蝕刻減薄與拋光，量產能力涵蓋G1-G5.3代面板(305×375mm-1200×1300mm)，G6(1500×1850mm)大尺寸面板薄化已開發成功；產品分類含「3D-IC異質整合封裝」但細節資料有限。</div>
+        </div>
+        <div class="field">
+          <div class="fl">受惠純度</div>
+          <div class="fv">技術基礎(大尺寸玻璃減薄/拋光量產經驗，源自LCD/OLED產業積累)與TGV玻璃基板前處理需求邏輯吻合，但公司官網未提供TGV客戶導入時程或訂單具體資訊。</div>
+        </div>
+        <div class="field">
+          <div class="fl">時程</div>
+          <div class="fv">未明確。</div>
+        </div>
+        <div class="warn">
+          <span class="wl">⚠ 待補充</span>
+          公司官網偏舊式、資訊量少，建議查證是否有法說會資料或新聞報導補充TGV/玻璃基板的具體進展與時程。
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 待補充 ============ -->
+  <section class="tier-section t4" id="pending">
+    <div class="tier-section-head">
+      <div class="tier-roman serif">?</div>
+      <div>
+        <div class="tier-label">待補充</div>
+        <h2>資料不足，暫無法分級</h2>
+        <p class="tier-desc">尚未取得一手法說或公司具體資料，僅憑論壇/媒體文章列名不予分級。</p>
+      </div>
+    </div>
+
+    <div class="pending-card">
+      <div>
+        <span class="sname">友達</span><span class="scode">2409</span>
+      </div>
+      <p>
+        市場上常見「友達跟群創一樣有面板廠玻璃製程經驗，理論上可切入FOPLP」的論述，
+        但目前搜尋到的多為論壇/部落格內容，無具體公司法說、產能或客戶資訊可佐證，
+        與群創(已有Chip-First量產數據)無法相比。等待後續法說會資料補充。
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<div class="pager">
+  <a href="principle-b.html">← 原理篇B：TGV技術深度</a>
+  <a class="next" href="guide.html">選股指南 →</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>

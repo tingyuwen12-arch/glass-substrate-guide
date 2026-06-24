@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免責聲明 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+.pagehead{
+  max-width:760px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+
+article{
+  max-width:760px; margin:0 auto;
+  padding:0 32px 80px;
+}
+.chapter{
+  padding:36px 0;
+  border-top:1px solid var(--line);
+}
+.chapter:first-child{border-top:none;}
+.chapter h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:20px;
+  margin-bottom:12px;
+}
+.chapter p{font-size:15px; margin:12px 0;}
+.chapter ul{padding-left:20px; font-size:15px;}
+.chapter li{margin:8px 0;}
+.chapter b{font-weight:700;}
+
+.alert-box{
+  border-left:3px solid var(--terra);
+  background:var(--terra-soft);
+  padding:18px 24px;
+  margin:24px 0;
+}
+.alert-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+.alert-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:24px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.version-table{
+  width:100%;
+  border:1px solid var(--ink);
+  margin:24px 0;
+  font-size:13px;
+  border-collapse:collapse;
+}
+.version-table th{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:400; letter-spacing:1px;
+  padding:8px 12px; text-align:left;
+  font-size:11px;
+}
+.version-table td{
+  padding:8px 12px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+.version-table td:last-child{border-right:none;}
+.version-table tr:last-child td{border-bottom:none;}
+.version-table td.mono{font-family:'IBM Plex Mono', monospace;}
+
+.pager{
+  max-width:760px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html" class="current">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">免責聲明 與 資料說明</div>
+  <h1>關於這份指南的性質與限制</h1>
+</div>
+
+<article>
+
+  <section class="chapter">
+    <h2>本網站的性質</h2>
+    <p>
+      本網站為個人整理的產業研讀筆記，目的是協助讀者建立對「玻璃基板/TGV」這個技術主題的
+      <b>準確時間軸認知</b>，並標註各家公司與此主題的真實關聯程度。
+    </p>
+    <p>
+      網站內容<b>不構成任何形式的投資建議</b>，不應作為買賣任何證券的依據。
+      文中提及的「受惠純度」、「概念釐清」等用語，是本網站自訂的分析框架，
+      用於描述公司業務與TGV技術的關聯強度，不代表對該公司未來股價表現的預測或建議。
+    </p>
+  </section>
+
+  <section class="chapter">
+    <h2>資料來源與限制</h2>
+    <p>
+      本網站內容主要整理自<b>公開法人研究報告</b>(如統一投顧、富邦投顧、中信投顧、群益投顧等)、
+      <b>公司法說會紀錄與內部座談memo</b>，以及部分<b>公司官方網站</b>的產品介紹。
+    </p>
+    <ul>
+      <li><b>財務數字</b>(EPS、營收、毛利率等)為法人預估值或特定時間點的歷史數據，會隨時間變動，
+        讀者若需最新數據，應自行查詢公開資訊觀測站(MOPS)或公司最新公告。</li>
+      <li><b>技術原理與供應鏈架構</b>類內容相對穩定，但仍可能隨技術發展而更新，
+        建議搭配文中標註的「資料時間點」理解。</li>
+      <li><b>個股分級與概念釐清</b>是基於目前蒐集到的一手資料所做的判斷，
+        若公司後續發布新的法說會內容、技術進展或財務數據，分級可能需要調整。</li>
+      <li>部分個股(如友達)因資料不足，暫列為「待補充」，<b>不代表該公司與本主題無關</b>，
+        僅代表本網站目前缺乏一手資料佐證。</li>
+    </ul>
+
+    <div class="alert-box">
+      <div class="label">關於"潛在漲幅"等用語</div>
+      <p>
+        本網站不採用「潛在漲幅」、「建議布局」、「目標價」等投顧行銷語言。
+        若引用的法人報告原文包含此類用語，本網站會盡量以中性方式轉述其論點(如毛利率、產能、訂單能見度等事實性資訊)，
+        而非直接複製其投資建議。
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>核心立場：資訊正確優先</h2>
+    <p>
+      本網站整理過程中發現一個重要現象——多數被市場稱為「玻璃基板概念股」的公司，
+      其實際成長動能主要來自CoWoS、SoIC、LEAP、ABF超級循環等鄰近但不同的技術路徑，
+      玻璃基板/TGV本身多數仍是「驗證中的未來方向」。
+    </p>
+    <div class="note-box">
+      <div class="label">本網站的目標</div>
+      <p>
+        盡可能標註每檔個股與TGV的<b>實際關聯程度</b>，而非跟隨市場熱度的分類方式。
+        當一手法說資料與媒體/論壇敘事有落差時，本網站會優先採信一手資料，並明確標註落差所在。
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h2>版本與更新</h2>
+    <table class="version-table">
+      <tr><th>版本</th><th>內容範圍</th><th>資料時間點</th></tr>
+      <tr><td class="mono">ISSUE 01</td><td>原理篇A/B、供應鏈地圖、17檔個股總覽、選股指南</td><td class="mono">2026 Q2</td></tr>
+    </table>
+    <p style="font-size:13px; color:var(--ink-soft);">
+      本網站無固定更新排程，內容會在取得新的一手資料(法說會、公司公告等)時不定期更新。
+    </p>
+  </section>
+
+</article>
+
+<div class="pager">
+  <a href="glossary.html">← 詞彙表</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>

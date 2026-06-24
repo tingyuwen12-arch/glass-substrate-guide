@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原理篇B：TGV技術深度 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+  --blue:#3a5f8a;
+  --blue-soft:#e6ecf2;
+  --amber:#a8791f;
+  --amber-soft:#f6ecd9;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+.pagehead{
+  max-width:760px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+.pagehead .lead{
+  margin-top:18px;
+  font-size:16px;
+  color:var(--ink-soft);
+}
+
+.toc{
+  max-width:760px; margin:0 auto 48px;
+  padding:0 32px;
+}
+.toc-box{
+  border:1px solid var(--ink);
+  padding:18px 24px;
+}
+.toc-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--ink-soft); margin-bottom:10px;
+}
+.toc-box ul{list-style:none;}
+.toc-box li{
+  font-size:14px; padding:4px 0;
+}
+.toc-box a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent;}
+.toc-box a:hover{border-color:var(--terra); color:var(--terra);}
+.toc-box .n{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--terra); font-size:12px; margin-right:8px;
+}
+
+article{
+  max-width:760px; margin:0 auto;
+  padding:0 32px 80px;
+}
+.chapter{
+  padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.chapter:first-child{border-top:none;}
+.chapter-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:8px;
+}
+.chapter-head .num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; color:var(--terra);
+  letter-spacing:2px;
+}
+.chapter-head h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(22px,3.5vw,30px);
+}
+.chapter p{font-size:15px; margin:16px 0;}
+.chapter h3{
+  font-family:'Source Serif 4', serif;
+  font-weight:600; font-size:18px;
+  margin:28px 0 12px;
+}
+.chapter b{font-weight:700;}
+
+table.data{
+  width:100%;
+  border:1px solid var(--ink);
+  margin:24px 0;
+  font-size:13px;
+  border-collapse:collapse;
+}
+table.data th{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:400; letter-spacing:1px;
+  padding:10px 14px; text-align:left;
+  font-size:12px;
+}
+table.data td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+table.data td:last-child{border-right:none;}
+table.data tr:last-child td{border-bottom:none;}
+table.data td.num{font-family:'IBM Plex Mono', monospace; font-weight:500;}
+table.data td.highlight{color:var(--green); font-weight:500;}
+
+.alert-box{
+  border-left:3px solid var(--terra);
+  background:var(--terra-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.alert-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+.alert-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.advanced-box{
+  border:1px solid var(--blue);
+  background:var(--blue-soft);
+  padding:18px 24px;
+  margin:32px 0;
+}
+.advanced-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--blue);
+  margin-bottom:8px;
+  display:flex; align-items:center; gap:8px;
+}
+.advanced-box .label::before{
+  content:'◆'; font-size:10px;
+}
+.advanced-box p{font-size:14px; color:var(--ink); margin:8px 0 0;}
+
+/* === stat grid for specs === */
+.spec-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  border:1px solid var(--ink);
+  margin:24px 0;
+}
+.spec-cell{
+  padding:18px 16px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.spec-grid .spec-cell:nth-child(3n){border-right:none;}
+.spec-cell .v{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:22px;
+  color:var(--green);
+}
+.spec-cell .l{
+  font-size:12px; color:var(--ink-soft);
+  margin-top:4px;
+}
+@media (max-width:600px){
+  .spec-grid{grid-template-columns:1fr 1fr;}
+  .spec-grid .spec-cell:nth-child(3n){border-right:1px solid var(--line);}
+  .spec-grid .spec-cell:nth-child(2n){border-right:none;}
+}
+
+/* === diagram wrapper === */
+.diagram-wrap{
+  border:1px solid var(--ink);
+  padding:24px;
+  margin:28px 0;
+  background:var(--paper2);
+}
+.diagram-wrap .cap{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:1px;
+  color:var(--ink-soft);
+  margin-top:12px; text-align:center;
+}
+
+/* svg theming - editorial palette */
+.diagram-wrap svg .t{fill:var(--ink); font-family:'Noto Sans TC', sans-serif; font-size:13px;}
+.diagram-wrap svg .ts{fill:var(--ink-soft); font-family:'Noto Sans TC', sans-serif; font-size:11px;}
+.diagram-wrap svg .th{fill:var(--ink); font-family:'Noto Sans TC', sans-serif; font-size:13px; font-weight:700;}
+.diagram-wrap svg .arr{stroke:var(--ink-soft);}
+.diagram-wrap svg .leader{stroke:var(--ink-soft); stroke-dasharray:2 2;}
+
+/* === step flow (failure analysis) === */
+.flow-steps{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:0;
+  margin:24px 0;
+  border:1px solid var(--ink);
+}
+.flow-step{
+  padding:20px 16px;
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.flow-step:last-child{border-right:none;}
+.flow-step .stepnum{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; color:var(--terra); letter-spacing:2px;
+}
+.flow-step .stepname{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:15px;
+  margin:8px 0 6px;
+}
+.flow-step .stepdesc{font-size:12px; color:var(--ink-soft); line-height:1.6;}
+.flow-step::after{
+  content:'→';
+  position:absolute; right:-11px; top:50%;
+  transform:translateY(-50%);
+  font-size:14px; color:var(--terra);
+  z-index:1;
+}
+.flow-step:last-child::after{display:none;}
+@media (max-width:720px){
+  .flow-steps{grid-template-columns:1fr;}
+  .flow-step{border-right:none; border-bottom:1px solid var(--line);}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step::after{content:'↓'; right:50%; top:auto; bottom:-11px; transform:translateX(50%);}
+}
+
+.pager{
+  max-width:760px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+.pager .next{margin-left:auto;}
+
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html" class="current">原理篇B</a>
+  <a href="index.html#chain">供應鏈地圖</a>
+  <a href="index.html#tiers">分級系統</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">原理篇 B — TGV 技術深度</div>
+  <h1>TGV：在玻璃上鑽孔、灌銅的核心工藝</h1>
+  <p class="lead">
+    本頁是給技術讀者的深度內容——TGV 的材料特性、製程拆解(成孔與填孔)，
+    以及業界標準的失效分析方法論。內容偏技術，建議先讀完
+    <a href="principle-a.html" style="color:var(--green);">原理篇A</a> 建立基礎概念。
+  </p>
+</div>
+
+<div class="toc">
+  <div class="toc-box">
+    <div class="label">本頁目錄</div>
+    <ul>
+      <li><span class="n">01</span><a href="#tgv-basics">TGV 原理與特性</a></li>
+      <li><span class="n">02</span><a href="#process">製程拆解：成孔與填孔</a></li>
+      <li><span class="n">03</span><a href="#failure">失效分析方法論</a></li>
+    </ul>
+  </div>
+</div>
+
+<article>
+
+  <section class="chapter" id="tgv-basics">
+    <div class="chapter-head">
+      <span class="num mono">01</span>
+      <h2>TGV 原理與特性</h2>
+    </div>
+
+    <h3>基本定義</h3>
+    <p>
+      TGV 是一種穿過玻璃基板的垂直電氣連接技術。它使用高品質的硼矽玻璃或石英玻璃作為基材，
+      通過<b>種子層濺鍍 → 電鍍填充 → 化學機械平坦化(CMP) → RDL 再佈線</b>等步驟，實現 3D 互聯。
+      每個 TGV 通孔的直徑通常在 10μm 到 100μm 之間，通常需要在每片晶圓上應用數萬個 TGV 通孔
+      並對其進行金屬化，以獲得所需的導電性。
+    </p>
+
+    <h3>玻璃材料的特性優勢</h3>
+    <p>
+      相較於矽基板，玻璃通孔互連技術具有高頻電特性優良、大尺寸超薄玻璃基板成本低、
+      製程簡單、機械穩定性強等優勢。具體特性包括：
+    </p>
+    <ul style="font-size:14px; padding-left:20px; margin:12px 0;">
+      <li style="margin:6px 0;"><b>光學</b>：高透明度、低螢光</li>
+      <li style="margin:6px 0;"><b>化學與機械</b>：高耐化學性和化學惰性、各向同性、良好的機械穩定性、低熱膨脹、可調節的熱膨脹係數</li>
+      <li style="margin:6px 0;"><b>電氣</b>：完美的隔離器、低插入損耗、光滑的表面可實現細線光刻</li>
+    </ul>
+    <p>
+      此外，由於厚度減少，效能密度提升，成本和功耗降低；成分可變，可根據特定應用客製化玻璃特性；
+      板級客製化，玻璃可以製造各種厚度的晶圓和大面板，並可製造超大尺寸和超薄面板玻璃以及超薄柔性玻璃材料。
+    </p>
+
+    <h3>應用領域</h3>
+    <p>
+      TGV 技術可應用於 2.5D/3D 晶圓級封裝、晶片堆疊、MEMS 感測器和半導體裝置的 3D 整合、
+      射頻元件和模組、CMOS 影像感測器(CIS)、汽車射頻和攝影機模組等多種領域。
+    </p>
+
+    <h3>技術優勢量化</h3>
+    <table class="data">
+      <tr><th>指標</th><th>數值</th></tr>
+      <tr><td>介電常數(Dk)</td><td>玻璃僅為矽的 1/3，損耗因子(Df)低 2-3 個數量級</td></tr>
+      <tr><td>訊號傳輸速率</td><td class="highlight">在 GB200 測試中提升 3.5 倍</td></tr>
+      <tr><td>頻寬密度</td><td class="highlight">提高 3 倍</td></tr>
+      <tr><td>功耗</td><td class="highlight">在 GPU+HBM 互連測試中降低 28-50%</td></tr>
+      <tr><td>TGV 間距</td><td class="highlight">Intel 成功將 TGV 間距控制在 100μm 以內，密度提高 10 倍</td></tr>
+      <tr><td>變形改善</td><td class="highlight">玻璃基板溫度耐受性更高，變形減少 50%</td></tr>
+    </table>
+  </section>
+
+  <section class="chapter" id="process">
+    <div class="chapter-head">
+      <span class="num mono">02</span>
+      <h2>製程拆解：成孔與填孔兩大難關</h2>
+    </div>
+
+    <h3>2.1 成孔——LIDE 雷射誘導蝕刻</h3>
+    <p>
+      標準的玻璃掩模各向同性濕蝕刻無法製造出縱橫比大於 1 的微觀特徵。
+      傳統的玻璃雷射鑽孔通常伴隨著低產量和隱藏的微裂紋，以及由熱引起的應力，
+      這可能導致成品率下降甚至災難性故障。
+    </p>
+    <p>
+      相比之下，玻璃通孔雷射誘導蝕刻(LIDE)製造的通孔沒有微裂紋、碎裂和熱應力，
+      並且可以在玻璃上形成盲孔和通孔，具有高精度和可重複性。
+    </p>
+
+    <div class="spec-grid">
+      <div class="spec-cell">
+        <div class="v">10μm</div>
+        <div class="l">最小通孔直徑</div>
+      </div>
+      <div class="spec-cell">
+        <div class="v">10:1–100:1</div>
+        <div class="l">縱橫比，視玻璃類型而定</div>
+      </div>
+      <div class="spec-cell">
+        <div class="v">≤0.08μm</div>
+        <div class="l">典型側壁粗糙度 Ra</div>
+      </div>
+      <div class="spec-cell">
+        <div class="v">0.1°–30°</div>
+        <div class="l">側壁錐角範圍</div>
+      </div>
+      <div class="spec-cell">
+        <div class="v">沙漏形</div>
+        <div class="l">典型通孔形狀</div>
+      </div>
+      <div class="spec-cell">
+        <div class="v">20秒/孔</div>
+        <div class="l">大族雷射目前加工速度</div>
+      </div>
+    </div>
+
+    <p>
+      微孔側壁品質光滑、無裂痕、無碎屑、無應力，可實現可靠金屬化。
+      通孔直徑最小可達 10µm，同一基板上的微孔通常具有相同直徑，透過多次蝕刻可獲得不同直徑。
+      通孔形狀通常呈沙漏形狀，透過限制蝕刻僅在先前改性玻璃的一側進行，可形成 V 形微孔。
+    </p>
+
+    <div class="note-box">
+      <div class="label">鑽孔速度的產業進展</div>
+      <p>
+        雷射鑽單孔原本要 120 秒，玻璃面板動輒上萬孔，太慢就沒商業價值；
+        目前大族雷射已將加工壓到 20 秒/孔，鈦昇 LIDE-E-Core System 整合飛秒雷射+化學蝕刻提升良率。
+      </p>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 400" role="img">
+        <title>TGV製程三步驟剖面示意圖</title>
+        <desc>顯示雷射誘導改質、化學蝕刻成孔、電鍍填銅金屬化三個步驟的玻璃基板剖面變化</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <text x="115" y="30" text-anchor="middle" class="th">step 1：雷射誘導改質</text>
+        <rect x="40" y="50" width="150" height="140" fill="none" stroke="var(--ink-soft)" stroke-width="0.5"/>
+        <text x="115" y="42" text-anchor="middle" class="ts">玻璃基板</text>
+        <rect x="108" y="50" width="14" height="140" fill="#b5a98a" opacity="0.5"/>
+        <line x1="115" y1="20" x2="115" y2="50" stroke="#b5572f" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="140" y="62" class="ts">雷射改質區</text>
+
+        <text x="340" y="30" text-anchor="middle" class="th">step 2：化學蝕刻成孔</text>
+        <rect x="265" y="50" width="150" height="140" fill="none" stroke="var(--ink-soft)" stroke-width="0.5"/>
+        <path d="M325 50 C310 90, 310 110, 325 130 C335 145, 335 150, 325 165 L355 165 C345 150, 345 145, 355 130 C370 110, 370 90, 355 50 Z" fill="var(--paper)" stroke="#b5572f" stroke-width="1"/>
+        <text x="340" y="195" text-anchor="middle" class="ts">沙漏形通孔</text>
+
+        <text x="565" y="30" text-anchor="middle" class="th">step 3：電鍍填銅金屬化</text>
+        <rect x="490" y="50" width="150" height="140" fill="none" stroke="var(--ink-soft)" stroke-width="0.5"/>
+        <path d="M550 50 C535 90, 535 110, 550 130 C560 145, 560 150, 550 165 L580 165 C570 150, 570 145, 580 130 C595 110, 595 90, 580 50 Z" fill="#a8791f" opacity="0.55" stroke="#a8791f" stroke-width="1"/>
+        <text x="565" y="195" text-anchor="middle" class="ts">銅填充通孔</text>
+
+        <line x1="195" y1="120" x2="260" y2="120" stroke="var(--ink-soft)" stroke-width="0.5" marker-end="url(#arrow)"/>
+        <line x1="420" y1="120" x2="485" y2="120" stroke="var(--ink-soft)" stroke-width="0.5" marker-end="url(#arrow)"/>
+
+        <line x1="40" y1="240" x2="640" y2="240" stroke="var(--line)" stroke-width="0.5"/>
+        <text x="60" y="270" class="th">關鍵特徵</text>
+        <text x="60" y="295" class="ts">縱橫比可達 10:1 ~ 100:1，視玻璃類型而定</text>
+        <text x="60" y="318" class="ts">側壁粗糙度 Ra ≤ 0.08μm，無微裂紋、無熱應力</text>
+        <text x="60" y="341" class="ts">通孔呈沙漏形，限制蝕刻方向可形成 V 形微孔</text>
+        <text x="60" y="364" class="ts">填銅階段最容易出現空洞缺陷(下節說明)</text>
+      </svg>
+      <div class="cap">圖1：TGV 製程三步驟剖面示意</div>
+    </div>
+
+    <h3>2.2 填孔——金屬化的良率挑戰</h3>
+    <div class="advanced-box">
+      <div class="label">進階內容</div>
+      <p>
+        在 TGV 異常分析經驗中，導致導通失敗的主因多為玻璃穿孔的穿孔品質不良與金屬填孔
+        （多採用電鍍或化學填鍍）的銅填鍍不均。由於 TGV 基板上的微小通孔需完全且均勻填入銅材，
+        才能確保穩定的導電路徑，任何玻璃孔蝕刻異常都可能導致導通中斷。
+        若電鍍參數設定不當，可能產生孔內空隙、填充不飽滿或柱狀結構不連續等狀況，
+        進而導致電氣特性異常與封裝失效。
+      </p>
+      <p style="margin-top:12px;">
+        簡單說，空洞缺陷主要來自兩個源頭：
+      </p>
+      <p style="margin-top:8px;">
+        <b>上游問題</b>：玻璃孔本身蝕刻品質不佳（孔型不規則、側壁粗糙），讓銅難以均勻附著<br>
+        <b>下游問題</b>：電鍍參數（電流密度、藥液濃度、填銅速率）設定不當，銅在孔內生長速度不一致，導致中心或底部留下空隙
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter" id="failure">
+    <div class="chapter-head">
+      <span class="num mono">03</span>
+      <h2>失效分析方法論</h2>
+    </div>
+    <p>
+      當 TGV 出現導通異常時，業界標準分析流程為四步驟，從巨觀定位到微觀材料分析逐層深入。
+    </p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="stepnum mono">STEP 01</div>
+        <div class="stepname">電性異常定位</div>
+        <div class="stepdesc">利用 Thermal EMMI 或 OBIRCH 進行失效點定位，先找出問題大概發生在哪個區域，避免大範圍盲目切片</div>
+      </div>
+      <div class="flow-step">
+        <div class="stepnum mono">STEP 02</div>
+        <div class="stepname">無損 3D 檢測</div>
+        <div class="stepdesc">高解析度 X-Ray 系統做 2D 平面觀察與 3D 斷層掃描，無需破壞樣品即可識別填鍍空洞(void)缺陷</div>
+      </div>
+      <div class="flow-step">
+        <div class="stepnum mono">STEP 03</div>
+        <div class="stepname">切片製備</div>
+        <div class="stepdesc">從 X-Section（斷面研磨）、CP、Plasma FIB 等技術中選擇最佳製備方式，將空洞位置精確切開</div>
+      </div>
+      <div class="flow-step">
+        <div class="stepnum mono">STEP 04</div>
+        <div class="stepname">微觀材料結構分析</div>
+        <div class="stepdesc">SEM/TEM 觀察介面狀態，EDS/EELS 元素分析確認銅擴散路徑，EBSD 分析晶粒與殘留應力</div>
+      </div>
+    </div>
+
+    <p>
+      第二步是空洞缺陷的「第一次現形」，且樣品還能繼續用於後續分析。
+      第四步回答「為什麼會有空洞」：是銅晶粒生長異常？還是介面擴散不均？
+      EBSD 的殘留應力數據還能回饋給蝕刻/電鍍參數做改善。
+    </p>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 680 220" role="img">
+        <title>TGV失效分析四步驟流程圖</title>
+        <desc>從電性異常定位、無損X-Ray檢測、切片製備到微觀材料結構分析的四步驟流程</desc>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="30" y="60" width="140" height="70" fill="none" stroke="#b5572f" stroke-width="1" rx="4"/>
+        <text x="100" y="88" text-anchor="middle" class="th">EMMI / OBIRCH</text>
+        <text x="100" y="110" text-anchor="middle" class="ts">失效點定位</text>
+
+        <line x1="170" y1="95" x2="200" y2="95" stroke="var(--ink-soft)" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+        <rect x="200" y="60" width="140" height="70" fill="none" stroke="#a8791f" stroke-width="1" rx="4"/>
+        <text x="270" y="88" text-anchor="middle" class="th">X-Ray 3D 掃描</text>
+        <text x="270" y="110" text-anchor="middle" class="ts">無損檢測空洞(void)</text>
+
+        <line x1="340" y1="95" x2="370" y2="95" stroke="var(--ink-soft)" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+        <rect x="370" y="60" width="140" height="70" fill="none" stroke="#3a5f8a" stroke-width="1" rx="4"/>
+        <text x="440" y="88" text-anchor="middle" class="th">切片製備</text>
+        <text x="440" y="110" text-anchor="middle" class="ts">X-Section / CP / FIB</text>
+
+        <line x1="510" y1="95" x2="540" y2="95" stroke="var(--ink-soft)" stroke-width="0.5" marker-end="url(#arrow2)"/>
+
+        <rect x="540" y="60" width="120" height="70" fill="none" stroke="#2d4a3a" stroke-width="1" rx="4"/>
+        <text x="600" y="80" text-anchor="middle" class="th">SEM/TEM</text>
+        <text x="600" y="98" text-anchor="middle" class="ts">+EDS/EBSD</text>
+        <text x="600" y="116" text-anchor="middle" class="ts">材料結構分析</text>
+
+        <text x="100" y="155" text-anchor="middle" class="ts">巨觀定位</text>
+        <text x="270" y="155" text-anchor="middle" class="ts">缺陷現形</text>
+        <text x="440" y="155" text-anchor="middle" class="ts">精確切開</text>
+        <text x="600" y="155" text-anchor="middle" class="ts">微觀成因</text>
+
+        <text x="340" y="190" text-anchor="middle" class="ts">由巨觀逐層推進至微觀，每一步都建立在前一步的定位基礎上</text>
+      </svg>
+      <div class="cap">圖2：TGV 失效分析四步驟流程</div>
+    </div>
+
+    <h3>為什麼這對選股有意義</h3>
+    <p>
+      這個失效分析流程，其實也對應到供應鏈中不同公司的角色定位：
+    </p>
+    <ul style="font-size:14px; padding-left:20px; margin:12px 0;">
+      <li style="margin:6px 0;"><b>AOI 檢測廠</b>：解決的是製程中即時、大面積的瑕疵篩選問題，是良率把關的第一線</li>
+      <li style="margin:6px 0;"><b>第三方實驗室</b>：提供上述這套深度失效分析服務，當載板廠或設備商需要"診斷"良率問題時會委外送驗</li>
+    </ul>
+
+    <div class="note-box">
+      <div class="label">給選股的提示</div>
+      <p>
+        良率爬升速度，本質上就是這套分析迴圈（發現空洞→找原因→調整蝕刻/電鍍參數→驗證）跑得多快——
+        這也是 2026-2027 驗證期的核心競爭力所在。當你看到某公司宣稱「良率大幅提升」，
+        背後通常代表這個迴圈已經跑過好幾輪。
+      </p>
+    </div>
+  </section>
+
+</article>
+
+<div class="pager">
+  <a href="principle-a.html">← 原理篇A：基礎篇</a>
+  <a class="next" href="stocks.html">個股總覽 →</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>

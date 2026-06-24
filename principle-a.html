@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原理篇A：基礎篇 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+  --blue:#3a5f8a;
+  --blue-soft:#e6ecf2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+/* === masthead === */
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+/* === page head === */
+.pagehead{
+  max-width:760px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+.pagehead .lead{
+  margin-top:18px;
+  font-size:16px;
+  color:var(--ink-soft);
+}
+
+/* === toc === */
+.toc{
+  max-width:760px; margin:0 auto 48px;
+  padding:0 32px;
+}
+.toc-box{
+  border:1px solid var(--ink);
+  padding:18px 24px;
+}
+.toc-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--ink-soft); margin-bottom:10px;
+}
+.toc-box ul{list-style:none;}
+.toc-box li{
+  font-size:14px; padding:4px 0;
+}
+.toc-box a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent;}
+.toc-box a:hover{border-color:var(--terra); color:var(--terra);}
+.toc-box .n{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--terra); font-size:12px; margin-right:8px;
+}
+
+/* === article === */
+article{
+  max-width:760px; margin:0 auto;
+  padding:0 32px 80px;
+}
+.chapter{
+  padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.chapter:first-child{border-top:none;}
+.chapter-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:8px;
+}
+.chapter-head .num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; color:var(--terra);
+  letter-spacing:2px;
+}
+.chapter-head h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(22px,3.5vw,30px);
+}
+.chapter p{font-size:15px; margin:16px 0;}
+.chapter h3{
+  font-family:'Source Serif 4', serif;
+  font-weight:600; font-size:18px;
+  margin:28px 0 12px;
+}
+.chapter b{font-weight:700;}
+
+/* === data table === */
+table.data{
+  width:100%;
+  border:1px solid var(--ink);
+  margin:24px 0;
+  font-size:13px;
+  border-collapse:collapse;
+}
+table.data th{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:400; letter-spacing:1px;
+  padding:10px 14px; text-align:left;
+  font-size:12px;
+}
+table.data td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+table.data td:last-child{border-right:none;}
+table.data tr:last-child td{border-bottom:none;}
+table.data td.num{font-family:'IBM Plex Mono', monospace; font-weight:500;}
+table.data td.highlight{color:var(--green); font-weight:500;}
+table.data td.warn-cell{color:var(--terra); font-weight:500;}
+
+/* === alert / note boxes === */
+.alert-box{
+  border-left:3px solid var(--terra);
+  background:var(--terra-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.alert-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+.alert-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.advanced-box{
+  border-left:3px solid var(--blue);
+  background:var(--blue-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.advanced-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--blue);
+  margin-bottom:8px;
+}
+.advanced-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.qa-box{
+  border:1px solid var(--ink);
+  margin:28px 0;
+}
+.qa-box .qa-item{
+  padding:18px 24px;
+  border-bottom:1px solid var(--line);
+}
+.qa-box .qa-item:last-child{border-bottom:none;}
+.qa-box .q{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:15px;
+  margin-bottom:8px;
+}
+.qa-box .q::before{
+  content:'Q  ';
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+}
+.qa-box .a{
+  font-size:14px; color:var(--ink);
+  padding-left:20px;
+  border-left:2px solid var(--line);
+}
+
+/* === compare grid === */
+.compare{
+  margin:24px 0;
+  border:1px solid var(--ink);
+}
+.compare-row{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  border-bottom:1px solid var(--line);
+}
+.compare-row:last-child{border-bottom:none;}
+.compare-row.head{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:1px;
+}
+.compare-row > div{
+  padding:12px 18px;
+  font-size:14px;
+}
+.compare-row > div:not(:last-child){border-right:1px solid var(--line);}
+.compare-row.head > div:not(:last-child){border-right:1px solid var(--paper);}
+.compare-row .label-cell{color:var(--ink-soft); font-size:13px;}
+.compare-row .glass-cell{color:var(--green); font-weight:500;}
+.compare-row .abf-cell{color:var(--ink-soft);}
+@media (max-width:600px){
+  .compare-row{grid-template-columns:1fr; }
+  .compare-row > div{border-right:none !important; border-bottom:1px solid var(--line);}
+  .compare-row > div:last-child{border-bottom:none;}
+}
+
+/* === metaphor blocks === */
+.metaphor-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:0;
+  border:1px solid var(--ink);
+  margin:24px 0;
+}
+.metaphor-card{
+  padding:24px 20px;
+  border-right:1px solid var(--line);
+  text-align:center;
+}
+.metaphor-card:last-child{border-right:none;}
+.metaphor-card .icon{
+  font-family:'Source Serif 4', serif;
+  font-size:32px; font-weight:700;
+  color:var(--green);
+  margin-bottom:10px;
+}
+.metaphor-card .term{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:16px;
+}
+.metaphor-card .meta{
+  font-size:12px; color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  margin:6px 0;
+}
+.metaphor-card .timing{
+  font-size:13px; color:var(--terra); font-weight:500;
+  margin-top:8px;
+}
+@media (max-width:600px){
+  .metaphor-grid{grid-template-columns:1fr;}
+  .metaphor-card{border-right:none; border-bottom:1px solid var(--line);}
+  .metaphor-card:last-child{border-bottom:none;}
+}
+
+/* === timeline === */
+.timeline{
+  margin:24px 0;
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.tl-stage{
+  padding:18px 16px;
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.tl-stage:last-child{border-right:none;}
+.tl-stage.active{background:var(--green-soft);}
+.tl-stage .phase{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px; color:var(--ink-soft);
+}
+.tl-stage .period{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:17px;
+  margin:6px 0;
+}
+.tl-stage.active .period{color:var(--green);}
+.tl-stage .desc{font-size:12px; color:var(--ink-soft); line-height:1.6;}
+@media (max-width:720px){
+  .timeline{grid-template-columns:1fr;}
+  .tl-stage{border-right:none; border-bottom:1px solid var(--line);}
+  .tl-stage:last-child{border-bottom:none;}
+}
+
+/* === NEPCON callout === */
+.nepcon{
+  border:1px solid var(--ink);
+  margin:28px 0;
+  display:grid;
+  grid-template-columns:160px 1fr;
+}
+.nepcon .specs{
+  background:var(--ink); color:var(--paper);
+  padding:20px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; line-height:2;
+}
+.nepcon .specs .big{
+  font-family:'Source Serif 4', serif;
+  font-size:28px; font-weight:700;
+  color:#fff; margin-bottom:8px;
+}
+.nepcon .body{padding:20px 24px;}
+.nepcon .body h3{margin-top:0;}
+.nepcon .body p{font-size:14px;}
+@media (max-width:600px){
+  .nepcon{grid-template-columns:1fr;}
+}
+
+/* === pager nav === */
+.pager{
+  max-width:760px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+.pager .next{margin-left:auto;}
+
+/* === footer === */
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html" class="current">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="index.html#chain">供應鏈地圖</a>
+  <a href="index.html#tiers">分級系統</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">原理篇 A — 基礎篇</div>
+  <h1>為什麼 AI 晶片需要玻璃基板？</h1>
+  <p class="lead">
+    從載板的基本角色出發，理解 ABF 有機載板面臨的物理極限，
+    以及 GCS、TGV、玻璃中介層三個常被混淆的名詞，各自處於什麼時間點。
+  </p>
+</div>
+
+<div class="toc">
+  <div class="toc-box">
+    <div class="label">本頁目錄</div>
+    <ul>
+      <li><span class="n">01</span><a href="#why-substrate">為什麼需要載板</a></li>
+      <li><span class="n">02</span><a href="#abf-limit">ABF 載板撐不住的物理原因</a></li>
+      <li><span class="n">03</span><a href="#terms">名詞辨正：GCS、TGV、玻璃中介層</a></li>
+      <li><span class="n">04</span><a href="#timeline">量產時程線 + Intel 實物驗證</a></li>
+    </ul>
+  </div>
+</div>
+
+<article>
+
+  <section class="chapter" id="why-substrate">
+    <div class="chapter-head">
+      <span class="num mono">01</span>
+      <h2>為什麼需要載板</h2>
+    </div>
+    <p>
+      現代 AI 晶片內部的接點極為細密，間距以微米計算，動輒上千、上萬個接腳；
+      但主機板的線路相對粗大，間距以毫米計算，兩者差距可達上千倍。
+      若要將晶片直接接到電路板上，物理上難以達成。
+    </p>
+    <p>
+      載板（基板）扮演的就是中介的<b>「轉接橋梁」</b>：
+      一面承接晶片密密麻麻的微小接點，另一面把線路逐層放大、重新分配
+      （業界稱為「扇出」），再連到電路板上。除了轉接訊號，它還負責
+      固定並支撐晶片、保護內部電路、導散晶片運作產生的熱能。
+      若沒有基板，再強的晶片也無法和外界溝通。
+    </p>
+  </section>
+
+  <section class="chapter" id="abf-limit">
+    <div class="chapter-head">
+      <span class="num mono">02</span>
+      <h2>ABF 載板撐不住的物理原因</h2>
+    </div>
+
+    <h3>核心瓶頸：3.3 倍 reticle 極限</h3>
+    <p>
+      當晶片封裝面積超過 3.3 倍 reticle size（約 2,739 mm²）時，
+      傳統 ABF 有機載板的翹曲與 CTE 熱膨脹係數失配就會逼近極限。
+      這不是工程優化問題，而是<b>物理上做不到</b>。
+    </p>
+
+    <table class="data">
+      <tr><th>世代</th><th>reticle 倍數</th><th>面積</th><th>狀態</th></tr>
+      <tr><td>Blackwell</td><td class="num">約 3.3 倍</td><td class="num">2,739 mm²</td><td>剛好踩在極限上</td></tr>
+      <tr><td>Rubin（2026 出貨）</td><td class="num">4 倍</td><td class="num">3,320 mm²</td><td class="warn-cell">已超出</td></tr>
+      <tr><td>Rubin Ultra</td><td class="num">9 倍</td><td class="num">7,470 mm²</td><td class="warn-cell">完全不可能用純有機載板撐</td></tr>
+      <tr><td>Google TPU v9x</td><td class="num">—</td><td class="num">—</td><td class="warn-cell">傳出 9.5 倍 reticle 大尺寸，同樣超標</td></tr>
+    </table>
+
+    <h3>CTE 熱膨脹係數的關鍵差異</h3>
+    <p>
+      CTE 不匹配的後果不是性能差一點，而是封裝在熱循環下會直接<b>翹曲、爆裂</b>。
+      有機載板的 CTE 約 17 ppm/℃，矽是 2.6 ppm/℃，玻璃是 3-5 ppm/℃——
+      玻璃跟矽的熱膨脹幾乎吻合，有機材料則差了一個數量級。
+      這正是「非換玻璃不可」的核心物理原因。
+    </p>
+    <p>
+      業界曾嘗試用矽中介層解決，但遇到價格昂貴、尺寸做不大兩個問題；
+      材料特性接近矽、又可做成大尺寸的玻璃，因此成為下一代封裝最被看好的選擇。
+    </p>
+
+    <h3>兩者並非完全互斥</h3>
+    <div class="compare">
+      <div class="compare-row head">
+        <div>比較項目</div><div>ABF 有機載板（舊技術）</div><div>玻璃基板/TGV（新技術）</div>
+      </div>
+      <div class="compare-row">
+        <div class="label-cell">定義</div>
+        <div class="abf-cell">用環氧樹脂+玻纖布做成的板子，上面跑銅線連接晶片與主機板</div>
+        <div class="glass-cell">用玻璃當芯材，在玻璃上鑽銅孔（TGV），實現晶片間高密度互連</div>
+      </div>
+      <div class="compare-row">
+        <div class="label-cell">核心優勢</div>
+        <div class="abf-cell">成熟、便宜、整條供應鏈完備</div>
+        <div class="glass-cell">平坦度高、介電損耗低、CTE 接近矽</div>
+      </div>
+      <div class="compare-row">
+        <div class="label-cell">面臨挑戰</div>
+        <div class="abf-cell">大尺寸時翹曲嚴重、線寬撐不到 2μm 以下</div>
+        <div class="glass-cell">玻璃脆性高、TGV 製程良率低、設備標準未統一</div>
+      </div>
+      <div class="compare-row">
+        <div class="label-cell">兩者關係</div>
+        <div class="abf-cell" style="grid-column:span 2; border-right:none;">
+          短期內共存：玻璃基板初期會是「玻璃芯+有機增層」的混合架構，並不是把 ABF 完全換掉
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-item">
+        <div class="q">玻璃基板跟 CoWoS 有什麼差？是競爭還是互補？</div>
+        <div class="a">兩者解決的問題不同，技術路徑也不一樣，基本上是互補而非競爭。CoWoS 是台積電的 2.5D 封裝技術，把多顆晶片整合在矽中介層上，解決的是晶片間「橫向」整合的問題；GCS（玻璃芯基板）替換的是底層的有機載板，解決的是封裝面積持續放大時，基板材料的熱膨脹失配與翹曲問題。事實上 CoWoS 系統本身也需要底層基板支撐，未來玻璃芯基板成熟後，兩者很可能會組合在同一個封裝結構裡使用。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="terms">
+    <div class="chapter-head">
+      <span class="num mono">03</span>
+      <h2>名詞辨正：GCS、TGV、玻璃中介層</h2>
+    </div>
+    <p>
+      這是市場最容易混淆的地方，三者時間點完全不同：
+    </p>
+
+    <div class="metaphor-grid">
+      <div class="metaphor-card">
+        <div class="icon">地</div>
+        <div class="term">GCS</div>
+        <div class="meta">Glass Core Substrate<br>玻璃芯基板</div>
+        <p style="font-size:13px; margin:8px 0;">玻璃當載板的角色，取代 ABF 載板的核心層</p>
+        <div class="timing">2027 中 – 2028 放量</div>
+      </div>
+      <div class="metaphor-card">
+        <div class="icon">筋</div>
+        <div class="term">TGV</div>
+        <div class="meta">Through Glass Via<br>玻璃穿孔</div>
+        <p style="font-size:13px; margin:8px 0;">在玻璃上鑽孔灌銅的製程，是 GCS 的核心工藝，並非獨立基板</p>
+        <div class="timing">GCS 核心工藝</div>
+      </div>
+      <div class="metaphor-card">
+        <div class="icon">樓</div>
+        <div class="term">玻璃中介層</div>
+        <div class="meta">Glass Interposer</div>
+        <p style="font-size:13px; margin:8px 0;">取代矽中介層的角色，比 GCS 晚整整兩年以上</p>
+        <div class="timing">2029 – 2030</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <div class="label">一個比喻</div>
+      <p>
+        <b>GCS 是房子的地基，TGV 是地基裡的鋼筋，玻璃中介層是房子的二樓</b>——
+        三個時間點完全不同。當你看到一篇文章說「某公司布局玻璃基板」，
+        第一個該問的問題是：它說的是地基、鋼筋，還是二樓？
+      </p>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-item">
+        <div class="q">TGV 就是玻璃基板嗎？還是不一樣的東西？</div>
+        <div class="a">不一樣。TGV（Through Glass Via，玻璃通孔）是一種製程工藝，指的是在玻璃上用雷射鑽孔再灌銅的技術，用來做晶片間的垂直互連。玻璃基板（GCS，玻璃芯基板）才是最終的基板產品，TGV 是製作 GCS 時的其中一個核心步驟。兩者的關係好比「鋼筋灌漿」跟「房子地基」——製程是工藝，基板是產品，不能互換。市場常把「TGV」當作「玻璃基板」的同義詞使用，這份指南特別在個股分級時區分兩者，因為有些公司是做 TGV 製程設備（直接受惠），有些是做玻璃基板載板（時程更晚才貢獻營收）。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="timeline">
+    <div class="chapter-head">
+      <span class="num mono">04</span>
+      <h2>量產時程線 + Intel 實物驗證</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-stage">
+        <div class="phase mono">PHASE 01</div>
+        <div class="period">樣品驗證</div>
+        <div class="desc">2025H2–2026H1<br>Intel 展示 EMIB+玻璃芯實物；Absolics 喬治亞廠送樣</div>
+      </div>
+      <div class="tl-stage active">
+        <div class="phase mono">PHASE 02 · 現在</div>
+        <div class="period">小批量試產</div>
+        <div class="desc">2026H2–2027H1<br>鈦昇 LIDE 設備出貨 Intel；TSMC+Corning 龍潭迷你產線；Samsung SEMCO 啟動</div>
+      </div>
+      <div class="tl-stage">
+        <div class="phase mono">PHASE 03</div>
+        <div class="period">規模量產(GCS)</div>
+        <div class="desc">2027中–2028<br>NVIDIA Rubin Ultra、Intel 14A 預計搭配玻璃基板出貨</div>
+      </div>
+      <div class="tl-stage">
+        <div class="phase mono">PHASE 04</div>
+        <div class="period">玻璃中介層</div>
+        <div class="desc">2029–2030<br>取代矽中介層；Rapidus 展示 600×600mm 樣品</div>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft); text-align:right;">
+      市場成熟期：2030 後玻璃成為高階 chiplet 架構標配；2028 全球市場規模預估突破 180 億美元
+    </p>
+
+    <h3>Intel 實物驗證的關鍵意義</h3>
+    <div class="nepcon">
+      <div class="specs">
+        <div class="big">78×77mm</div>
+        封裝尺寸
+        <div class="big" style="margin-top:14px;">10-2-10</div>
+        堆疊結構
+        <div class="big" style="margin-top:14px;">≈2x</div>
+        reticle 倍數<br>(約1,716mm²)
+      </div>
+      <div class="body">
+        <h3 style="margin-top:0;">NEPCON 2026 實物原型</h3>
+        <p>
+          2026 年 1 月，Intel 在日本 NEPCON 展首度公開展示
+          「Thick Core 玻璃芯基板 + EMIB」實物原型，採 10-2-10 堆疊
+          （上方 10 層 RDL + 2 層玻璃芯 + 下方 10 層增層），
+          支援約 2 倍 reticle 矽面積，並聲稱測試中<b>未觀察到 SeWaRe（玻璃微裂紋）</b>問題。
+        </p>
+        <p>
+          這場展示的關鍵意義在於——過去半年產業界一直質疑 Intel 是否已將玻璃基板計畫砍掉，
+          這場 NEPCON 是可以摸到的實物，等於親自打臉「計畫已死」的傳聞。
+        </p>
+      </div>
+    </div>
+
+    <div class="alert-box">
+      <div class="label">概念釐清</div>
+      <p>
+        短中期為共存架構，非取代。玻璃芯 + 有機增層的混合架構是過渡方案。
+        當你看到「2027 量產」這類描述時，記得這指的是 <b>GCS</b> 開始放量，
+        而非整個產業立刻從 ABF 切換到玻璃——多數高階載板廠在 2027-2028 階段，
+        ABF 與 GCS 業務會是雙軌並行。
+      </p>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-item">
+        <div class="q">常常看到「Intel 放棄玻璃基板」的消息，這個題材還算數嗎？</div>
+        <div class="a">這是市場長期流傳的疑慮，但 2026 年 1 月的 NEPCON 展已經給了一個直接答案：Intel 公開展示了可以摸到的「玻璃芯基板＋EMIB」實物原型（78×77mm，10-2-10 堆疊），等於用實物打臉「計畫已死」的傳聞。更實際的判斷方式是看設備商的出貨動態——鈦昇的 LIDE 設備已在 2026H2 開始出貨 Intel 相關客戶，這是比媒體報導更直接的一手證據。題材沒死，但時程確實一再拉長，最保守的解讀是 GCS 規模量產從原本預期的 2026 延至 2027 中後段，這個修正對設備商影響有限，對載板廠影響較大。</div>
+      </div>
+    </div>
+  </section>
+
+</article>
+
+<div class="pager">
+  <a href="index.html">← 回總覽</a>
+  <a class="next" href="principle-b.html">原理篇B：TGV技術深度 →</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>

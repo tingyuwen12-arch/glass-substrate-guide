@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>詞彙表 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+.pagehead{
+  max-width:760px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+.pagehead .lead{
+  margin-top:18px;
+  font-size:15px;
+  color:var(--ink-soft);
+  max-width:680px;
+}
+
+/* === jump index === */
+.jump{
+  max-width:760px; margin:0 auto;
+  padding:0 32px 8px;
+  display:flex; flex-wrap:wrap; gap:10px 22px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+.jump a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  letter-spacing:1px;
+  transition:all .15s;
+}
+.jump a:hover{color:var(--terra); border-color:var(--terra);}
+.jump .jlabel{color:var(--ink); letter-spacing:2px;}
+
+article{
+  max-width:760px; margin:0 auto;
+  padding:0 32px 80px;
+}
+.chapter{
+  padding:36px 0;
+  border-top:1px solid var(--line);
+}
+.chapter:first-child{border-top:none;}
+.chapter-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:6px;
+}
+.chapter-head .num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; color:var(--terra);
+  letter-spacing:2px;
+}
+.chapter h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:20px;
+}
+.chapter-sub{
+  font-size:13px; color:var(--ink-soft);
+  margin-bottom:8px;
+}
+
+/* === term items === */
+.term-item{
+  padding:22px 0;
+  border-top:1px solid var(--line);
+}
+.term-item:first-of-type{border-top:none;}
+.term-head{
+  display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+}
+.term-head .zh{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:18px;
+}
+.term-head .en{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:0.5px;
+}
+.term-item p{font-size:14px; margin-top:8px; color:var(--ink);}
+.term-item .related{
+  margin-top:10px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+.term-item .related span{color:var(--terra);}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:24px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.pager{
+  max-width:760px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html" class="current">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">術語速查 — 看不懂縮寫先來這頁</div>
+  <h1>玻璃基板與先進封裝詞彙表</h1>
+  <p class="lead">
+    本指南大量使用產業縮寫與專業術語。以下依「基板材料」「設計指標」「先進封裝」「製程與檢測」四個分類整理，
+    每個詞條附上中英對照與一句話定義，並標註與其他詞條的關聯，方便對照閱讀原理篇與個股總覽。
+  </p>
+</div>
+
+<div class="jump">
+  <span class="jlabel">跳至：</span>
+  <a href="#materials">01 基板材料與結構</a>
+  <a href="#metrics">02 設計與良率指標</a>
+  <a href="#packaging">03 先進封裝技術</a>
+  <a href="#process">04 製程與檢測</a>
+</div>
+
+<article>
+
+  <section class="chapter" id="materials">
+    <div class="chapter-head">
+      <span class="num mono">01</span>
+      <h2 class="serif">基板材料與結構</h2>
+    </div>
+    <p class="chapter-sub">載板的核心材料從有機物轉向玻璃，是整個題材的起點。</p>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">ABF 有機增層材料</span>
+        <span class="en mono">Ajinomoto Build-up Film</span>
+      </div>
+      <p>
+        目前 IC 載板主流的增層材料，CTE 約 17 ppm/℃。隨 AI 晶片封裝面積暴增，
+        已逼近 reticle 物理極限，是推動 GCS／玻璃基板發展的主要背景因素之一。
+      </p>
+      <div class="related">關聯詞條：<span>GCS</span> · <span>CTE</span> · <span>Reticle</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">GCS 玻璃芯基板</span>
+        <span class="en mono">Glass Core Substrate</span>
+      </div>
+      <p>
+        以玻璃取代傳統樹脂作為基板核心層的技術，CTE 約 3-5 ppm/℃，與矽（2.6）更接近，
+        可降低翹曲約 50%。目前規畫於 2027 中至 2028 年規模量產，短中期將以「玻璃芯 + 有機增層」
+        的混合架構與 ABF 並行，而非直接取代。
+      </p>
+      <div class="related">關聯詞條：<span>TGV</span> · <span>ABF</span> · <span>CTE</span> · <span>Glass Core</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">TGV 玻璃通孔</span>
+        <span class="en mono">Through Glass Via</span>
+      </div>
+      <p>
+        在玻璃基板上以雷射改質再蝕刻成孔的核心製程技術，用於實現晶片間的高密度垂直互連，
+        可將互連密度提升約 10 倍。TGV 是 GCS 的核心工藝之一，<b>並非獨立的基板形式</b>，
+        這也是本指南分級時最常用來釐清的概念混淆點。
+      </p>
+      <div class="related">關聯詞條：<span>GCS</span> · <span>RDL</span> · <span>AOI</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">玻璃中介層</span>
+        <span class="en mono">Glass Interposer</span>
+      </div>
+      <p>
+        比 GCS 更進一步的技術階段，以玻璃製作晶片之間的中介連接層，
+        目前規畫時程約落在 2029-2030 年，仍屬遠期觀察項目，與現階段（2026-2028）
+        的 GCS／TGV 量產進度不應混為一談。
+      </p>
+      <div class="related">關聯詞條：<span>TGV</span> · <span>GCS</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">Glass Core 研發布局</span>
+        <span class="en mono">Glass Core R&amp;D</span>
+      </div>
+      <p>
+        泛指各廠商針對玻璃芯基板進行的研發與樣品驗證活動（如 Intel 與載板廠的合作）。
+        本指南強調：「官方確認布局 Glass Core」不等於「該業務已對營收產生顯著貢獻」，
+        兩者時間軸通常相差數年，是 TIER II 分級的主要判準。
+      </p>
+      <div class="related">關聯詞條：<span>GCS</span> · <span>TGV</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="metrics">
+    <div class="chapter-head">
+      <span class="num mono">02</span>
+      <h2 class="serif">設計與良率指標</h2>
+    </div>
+    <p class="chapter-sub">用來解釋「為什麼ABF撐不住」的兩個關鍵數字。</p>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">CTE 熱膨脹係數</span>
+        <span class="en mono">Coefficient of Thermal Expansion</span>
+      </div>
+      <p>
+        材料隨溫度變化時的膨脹程度。矽晶片 CTE 約 2.6 ppm/℃，ABF 約 17 ppm/℃，
+        玻璃約 3-5 ppm/℃。CTE 差距過大時，晶片與基板在熱循環中會因膨脹不一致而產生應力與翹曲，
+        玻璃因更接近矽的 CTE，被視為更適合的核心材料。
+      </p>
+      <div class="related">關聯詞條：<span>ABF</span> · <span>GCS</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">Reticle 光罩 / 光罩極限</span>
+        <span class="en mono">Reticle / Reticle Limit</span>
+      </div>
+      <p>
+        半導體曝光製程中，單次成像所能覆蓋的最大面積上限，目前約為 2,739 mm²。
+        隨著 AI 晶片（如 NVIDIA Rubin / Rubin Ultra）封裝面積持續擴大，
+        實際需求已超出這個極限的 4 倍至 9 倍，是先進封裝與玻璃基板發展的核心驅動力之一。
+      </p>
+      <div class="related">關聯詞條：<span>ABF</span> · <span>FOPLP</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="packaging">
+    <div class="chapter-head">
+      <span class="num mono">03</span>
+      <h2 class="serif">先進封裝技術</h2>
+    </div>
+    <p class="chapter-sub">與TGV「鄰近但不同」的技術路徑，市場常與玻璃基板混為一談。</p>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">CoWoS</span>
+        <span class="en mono">Chip on Wafer on Substrate</span>
+      </div>
+      <p>
+        台積電的 2.5D 先進封裝技術，將多顆晶片整合在矽中介層上再封裝於基板，
+        是目前 AI GPU（如 NVIDIA）主流的封裝方式。CoWoS 與 TGV／玻璃基板是不同的技術路徑，
+        但兩者同屬「先進封裝」受惠範疇，常被市場一併歸類為「玻璃基板概念股」。
+      </p>
+      <div class="related">關聯詞條：<span>SoIC</span> · <span>Reticle</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">SoIC</span>
+        <span class="en mono">System on Integrated Chips</span>
+      </div>
+      <p>
+        台積電的 3D 晶片堆疊技術，透過晶片直接鍵合（無凸塊）堆疊提升整合密度，
+        常與 CoWoS 搭配使用（CoWoS + SoIC），用於進一步壓縮晶片間距與提升頻寬。
+      </p>
+      <div class="related">關聯詞條：<span>CoWoS</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">LEAP</span>
+        <span class="en mono">日月光先進封裝平台</span>
+      </div>
+      <p>
+        日月光投控的先進封裝服務品牌，定位類似 CoWoS 的異質整合封裝方案，
+        2026-2027 營收規模快速放大。LEAP 是日月光當前的主要成長動能，
+        與 TGV／玻璃基板的直接關聯仍待觀察。
+      </p>
+      <div class="related">關聯詞條：<span>異質整合</span> · <span>CoWoS</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">面板級封裝 / 扇出封裝</span>
+        <span class="en mono">FOPLP — Fan-Out Panel-Level Packaging</span>
+      </div>
+      <p>
+        以方形面板（而非圓形晶圓）為單位進行扇出型封裝，可大幅提升單位產出並降低成本，
+        是玻璃基板異質整合的重要應用形式之一（如群創 G3.5 玻璃基板產線）。
+        「扇出」是指將晶片的接點從原始小範圍展開到較大面積，以容納更多 I/O 接腳。
+      </p>
+      <div class="related">關聯詞條：<span>異質整合</span> · <span>Chip-First</span> · <span>CoPoS</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">CoPoS</span>
+        <span class="en mono">Chip on Panel on Substrate（業界泛稱）</span>
+      </div>
+      <p>
+        隨面板級封裝（FOPLP）製程推進而衍生的相關設備／工藝概念，
+        常見於填孔、翹曲、孔徑等量測檢測環節。本指南將其列為「隨製程推進的未來角色」，
+        而非目前已大量出貨的既有業務。
+      </p>
+      <div class="related">關聯詞條：<span>FOPLP</span> · <span>AOI</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">EMIB</span>
+        <span class="en mono">Embedded Multi-die Interconnect Bridge</span>
+      </div>
+      <p>
+        Intel 開發的 2.5D 封裝技術，透過嵌入式橋接晶片連接多顆 die。
+        Intel 已展示結合 Thick Core 玻璃芯基板與 EMIB 的樣品（78×77mm，10-2-10 堆疊），
+        是目前 GCS 樣品驗證階段的代表性案例。
+      </p>
+      <div class="related">關聯詞條：<span>GCS</span> · <span>Glass Core</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">Chip-First</span>
+        <span class="en mono">先晶片後佈線製程</span>
+      </div>
+      <p>
+        面板級封裝製程中，先將晶片貼附於載板、再進行後續扇出與佈線的製程順序
+        （相對於先製作載板再貼晶片的 Chip-Last）。群創 G3.5 玻璃基板產線已採此方式量產
+        （月產約 4,000 萬顆）。
+      </p>
+      <div class="related">關聯詞條：<span>FOPLP</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">異質整合</span>
+        <span class="en mono">Heterogeneous Integration</span>
+      </div>
+      <p>
+        將不同製程節點、不同功能的晶片（如邏輯運算、記憶體、I/O）整合在同一封裝內的技術概念，
+        是先進封裝與玻璃基板發展的共同核心驅動力——AI 晶片需要的算力與頻寬，
+        已無法單靠單一晶片微縮來滿足。
+      </p>
+      <div class="related">關聯詞條：<span>CoWoS</span> · <span>LEAP</span> · <span>FOPLP</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="process">
+    <div class="chapter-head">
+      <span class="num mono">04</span>
+      <h2 class="serif">製程與檢測</h2>
+    </div>
+    <p class="chapter-sub">支撐TGV量產的設備與檢測環節，對應供應鏈地圖中游。</p>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">RDL 重佈線層</span>
+        <span class="en mono">Redistribution Layer</span>
+      </div>
+      <p>
+        在晶片或基板表面重新佈設金屬線路，將原始接點位置「重新分配」到新的接腳位置，
+        是 TGV 金屬化完成後、銜接後續封裝的關鍵製程之一。
+      </p>
+      <div class="related">關聯詞條：<span>TGV</span></div>
+    </div>
+
+    <div class="term-item">
+      <div class="term-head">
+        <span class="zh">AOI 自動光學檢測</span>
+        <span class="en mono">Automatic Optical Inspection</span>
+      </div>
+      <p>
+        利用光學影像自動檢測產品表面缺陷、尺寸與對位精度的設備。在玻璃基板製程中，
+        AOI 用於翹曲程度、TGV 孔徑、填孔品質等量測，是品質控管的關鍵環節，
+        對應供應鏈地圖中「AOI / 量測檢測」一環。
+      </p>
+      <div class="related">關聯詞條：<span>TGV</span> · <span>CoPoS</span></div>
+    </div>
+  </section>
+
+  <div class="note-box">
+    <div class="label">使用建議</div>
+    <p>
+      建議先讀「原理篇A：基礎篇」建立整體脈絡，遇到不熟悉的縮寫再回到本頁查詢；
+      閱讀「個股總覽」與「分級系統」時，也可以對照本頁確認各家公司所屬技術路徑
+      與 TGV 的真實距離。
+    </p>
+  </div>
+
+</article>
+
+<div class="pager">
+  <a href="guide.html">← 選股指南</a>
+  <a href="disclaimer.html">免責聲明 →</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>

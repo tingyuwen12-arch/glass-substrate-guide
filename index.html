@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+/* === masthead === */
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+
+/* === hero === */
+.hero{
+  max-width:920px; margin:0 auto;
+  padding:64px 32px 48px;
+}
+.hero .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.hero .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.hero h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(34px, 6vw, 58px);
+  line-height:1.25;
+  letter-spacing:0.5px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--green);
+  text-decoration:underline;
+  text-decoration-color:var(--terra);
+  text-decoration-thickness:3px;
+  text-underline-offset:6px;
+}
+.hero .lead{
+  margin-top:28px;
+  font-size:18px;
+  color:var(--ink-soft);
+  max-width:680px;
+}
+.hero .lead b{color:var(--ink); font-weight:700;}
+
+/* stat row */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+  margin-top:48px;
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.stat{
+  padding:18px 20px;
+  border-right:1px solid var(--line);
+}
+.stat:last-child{border-right:none;}
+.stat .num{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:32px;
+  color:var(--green);
+}
+.stat .label{
+  margin-top:4px;
+  font-size:12px; color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+}
+
+/* === section === */
+.section{
+  max-width:920px; margin:0 auto;
+  padding:64px 32px;
+  border-top:1px solid var(--line);
+}
+.section-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:8px;
+}
+.section-head .num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; color:var(--terra);
+  letter-spacing:2px;
+}
+.section-head h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(24px,4vw,34px);
+}
+.section-sub{
+  color:var(--ink-soft); max-width:680px;
+  margin:18px 0 36px; font-size:15px;
+}
+
+/* === alert / concept-check box === */
+.alert-box{
+  border-left:3px solid var(--terra);
+  background:var(--terra-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.alert-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+.alert-box p{font-size:14px; color:var(--ink);}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink);}
+
+/* === ABF vs glass compare table === */
+.compare{
+  margin:32px 0;
+  border:1px solid var(--ink);
+}
+.compare-row{
+  display:grid;
+  grid-template-columns:1.2fr 1fr 1fr;
+  border-bottom:1px solid var(--line);
+}
+.compare-row:last-child{border-bottom:none;}
+.compare-row.head{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:1px;
+}
+.compare-row > div{
+  padding:12px 18px;
+  font-size:14px;
+}
+.compare-row > div:not(:last-child){border-right:1px solid var(--line);}
+.compare-row.head > div:not(:last-child){border-right:1px solid var(--paper);}
+.compare-row .label-cell{color:var(--ink-soft); font-size:13px;}
+.compare-row .glass-cell{color:var(--green); font-weight:500;}
+.compare-row .abf-cell{color:var(--ink-soft);}
+
+/* === timeline === */
+.timeline{
+  margin:36px 0;
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+.tl-stage{
+  padding:18px 16px;
+  border-right:1px solid var(--line);
+  position:relative;
+}
+.tl-stage:last-child{border-right:none;}
+.tl-stage.active{background:var(--green-soft);}
+.tl-stage .phase{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px; color:var(--ink-soft);
+}
+.tl-stage .period{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:17px;
+  margin:6px 0;
+}
+.tl-stage.active .period{color:var(--green);}
+.tl-stage .desc{font-size:12px; color:var(--ink-soft); line-height:1.6;}
+@media (max-width:720px){
+  .timeline{grid-template-columns:1fr;}
+  .tl-stage{border-right:none; border-bottom:1px solid var(--line);}
+  .tl-stage:last-child{border-bottom:none;}
+}
+
+/* === supply chain === */
+.chain{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(120px,1fr));
+  border:1px solid var(--ink);
+  margin:32px 0;
+}
+.chain-node{
+  padding:18px 14px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  transition:background .15s;
+}
+.chain-node:hover{background:var(--green-soft);}
+.chain-node .idx{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; color:var(--terra); letter-spacing:2px;
+}
+.chain-node .name{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:15px; margin:6px 0 8px;
+}
+.chain-node .stocks{
+  font-size:11px; color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  line-height:1.7;
+}
+
+/* === diagram wrapper (svg illustrations) === */
+.diagram-wrap{
+  border:1px solid var(--ink);
+  padding:24px;
+  margin:28px 0;
+  background:var(--paper2);
+}
+.diagram-wrap .cap{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:1px;
+  color:var(--ink-soft);
+  margin-top:12px; text-align:center;
+}
+.diagram-wrap svg .t{fill:var(--ink); font-family:'Noto Sans TC', sans-serif; font-size:13px;}
+.diagram-wrap svg .ts{fill:var(--ink-soft); font-family:'Noto Sans TC', sans-serif; font-size:11px;}
+.diagram-wrap svg .th{fill:var(--ink); font-family:'Noto Sans TC', sans-serif; font-size:13px; font-weight:700;}
+
+/* === tier table (signature element) === */
+.tier-list{margin:32px 0;}
+.tier-item{
+  display:grid;
+  grid-template-columns:100px 1fr 220px;
+  border-top:1px solid var(--ink);
+}
+.tier-item:last-child{border-bottom:1px solid var(--ink);}
+.tier-num{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:13px;
+  border-right:1px solid var(--line);
+  padding:20px 0;
+}
+.tier-num .roman{font-size:30px; line-height:1;}
+.tier-num .meaning{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:9px; letter-spacing:1px;
+  color:var(--ink-soft); margin-top:6px;
+}
+.tier-item.t1 .roman{color:var(--green);}
+.tier-item.t2 .roman{color:#9c7a2e;}
+.tier-item.t3 .roman{color:#3a5f8a;}
+.tier-item.t4 .roman{color:var(--ink-soft);}
+.tier-body{padding:20px 24px; border-right:1px solid var(--line);}
+.tier-body h3{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:17px; margin-bottom:6px;
+}
+.tier-body p{font-size:13px; color:var(--ink-soft); line-height:1.7;}
+.tier-stocks{
+  padding:20px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; line-height:2.1;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.tier-stocks .stk{cursor:pointer; transition:color .15s;}
+.tier-stocks .stk:hover{color:var(--terra);}
+@media (max-width:720px){
+  .tier-item{grid-template-columns:60px 1fr;}
+  .tier-stocks{grid-column:1/-1; border-right:none; border-top:1px solid var(--line);}
+  .tier-num{padding:14px 0;}
+  .roman{font-size:20px;}
+}
+
+/* === stock cards === */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+  gap:0;
+  border:1px solid var(--ink);
+  margin:32px 0;
+}
+.stock-card{
+  padding:22px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  transition:background .15s;
+}
+.stock-card:hover{background:var(--green-soft);}
+.stock-card .badge{
+  display:inline-block;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:10px; letter-spacing:2px;
+  padding:2px 8px;
+  border:1px solid currentColor;
+  margin-bottom:12px;
+}
+.stock-card.t1 .badge{color:var(--green);}
+.stock-card.t2 .badge{color:#9c7a2e;}
+.stock-card.t3 .badge{color:#3a5f8a;}
+.stock-card.t4 .badge{color:var(--ink-soft);}
+.stock-card .sname{
+  font-family:'Source Serif 4', serif;
+  font-size:19px; font-weight:700;
+}
+.stock-card .scode{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--ink-soft); font-size:12px; margin-left:8px;
+}
+.stock-card .srole{margin:12px 0; font-size:13px; color:var(--ink);}
+.stock-card .smeta{
+  display:flex; justify-content:space-between;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; color:var(--ink-soft);
+  border-top:1px solid var(--line);
+  padding-top:10px; margin-top:10px;
+}
+.stock-card .smeta .v{color:var(--ink); font-weight:500;}
+.stock-card .warn{
+  margin-top:10px;
+  font-size:11px; color:var(--terra);
+  border-left:2px solid var(--terra);
+  padding-left:8px;
+}
+
+/* === footer === */
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="#chain">供應鏈地圖</a>
+  <a href="#tiers">分級系統</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<section class="hero" id="overview">
+  <div class="kicker">封面故事 — TGV量產倒數</div>
+  <h1>玻璃取代有機材料，<em>下一代晶片載板</em>正在發生</h1>
+  <p class="lead">
+    用<b>玻璃</b>取代傳統 ABF 有機材料作為晶片載板核心，透過 <b>TGV(玻璃通孔)</b> 技術實現晶片間高密度互連——
+    這是 AI 晶片應對封裝面積物理極限的下一代解決方案。本指南整理一手法說與法人報告，
+    為每檔「玻璃基板概念股」標註其與 TGV 的<b>真實關聯程度</b>，避免投資人被市場標籤誤導。
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num serif">2027<span style="font-size:18px;">H2</span></div>
+      <div class="label">GCS 規模量產目標</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">3.3x</div>
+      <div class="label">ABF reticle 物理極限倍數</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">10x</div>
+      <div class="label">TGV 互連密度提升</div>
+    </div>
+    <div class="stat">
+      <div class="num serif">4</div>
+      <div class="label">TGV 關聯度分級</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="principle">
+  <div class="section-head">
+    <span class="num mono">01</span>
+    <h2 class="serif">為什麼 ABF 撐不住了</h2>
+  </div>
+  <p class="section-sub">
+    晶片接點是微米級，主機板線路是毫米級，差距上千倍——載板負責扇出、固定支撐、散熱的轉接橋梁角色。
+    隨著 AI 晶片封裝面積暴增，傳統有機材料 ABF 已逼近物理極限。
+  </p>
+
+  <div class="compare">
+    <div class="compare-row head">
+      <div>關鍵指標</div><div>ABF 有機載板</div><div>玻璃核心基板 GCS</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">CTE 熱膨脹係數</div><div class="abf-cell">17 ppm/℃</div><div class="glass-cell">3-5 ppm/℃</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">對照矽 CTE (2.6)</div><div class="abf-cell">差距大</div><div class="glass-cell">幾乎吻合</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">Reticle 極限</div><div class="abf-cell">2,739 mm²(3.3x)</div><div class="glass-cell">可突破此限制</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">NVIDIA Rubin / Ultra 需求</div><div class="abf-cell">已超出 4x / 9x</div><div class="glass-cell">設計目標對應</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">TGV 互連密度</div><div class="abf-cell">—</div><div class="glass-cell">提升 10x</div>
+    </div>
+    <div class="compare-row">
+      <div class="label-cell">翹曲變形</div><div class="abf-cell">—</div><div class="glass-cell">減少 50%</div>
+    </div>
+  </div>
+
+  <div class="alert-box">
+    <div class="label">概念釐清</div>
+    <p>
+      <b>短中期為共存架構，非取代。</b>玻璃芯 + 有機增層的混合架構是過渡方案。
+      名詞辨正：<b>GCS(玻璃芯基板)</b>預計 2027 中至 2028 放量；<b>TGV(玻璃通孔)</b>是 GCS 的核心工藝而非獨立基板；
+      <b>玻璃中介層</b>則是 2029-2030 才會出現的下一階段技術。
+    </p>
+  </div>
+
+  <h3 class="serif" style="font-size:18px; margin:36px 0 4px;">量產時程線</h3>
+  <div class="timeline">
+    <div class="tl-stage">
+      <div class="phase mono">PHASE 01</div>
+      <div class="period">樣品驗證</div>
+      <div class="desc">2025H2–2026H1<br>Intel 已展示 Thick Core 玻璃芯 + EMIB 實物(78×77mm，10-2-10 堆疊)</div>
+    </div>
+    <div class="tl-stage active">
+      <div class="phase mono">PHASE 02 · 現在</div>
+      <div class="period">小批量試產</div>
+      <div class="desc">2026H2–2027H1<br>設備商開始貢獻營收，TGV 雷射成孔/檢測設備陸續出貨</div>
+    </div>
+    <div class="tl-stage">
+      <div class="phase mono">PHASE 03</div>
+      <div class="period">規模量產</div>
+      <div class="desc">2027中–2028<br>GCS 載板廠(欣興/南電)動能轉正，ABF 與 GCS 雙軌並行</div>
+    </div>
+    <div class="tl-stage">
+      <div class="phase mono">PHASE 04</div>
+      <div class="period">玻璃中介層</div>
+      <div class="desc">2029–2030<br>下一階段技術，目前仍屬遠期觀察項目</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="chain">
+  <div class="section-head">
+    <span class="num mono">02</span>
+    <h2 class="serif">供應鏈地圖</h2>
+  </div>
+  <p class="section-sub">從上游材料到終端AI晶片的七個環節，點擊下方節點查看該環節的個股深度解析</p>
+
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 1000 460" role="img">
+      <title>玻璃基板供應鏈流程圖</title>
+      <desc>從上游材料經GCS成型、TGV雷射成孔與檢測、蝕刻清洗檢測、下游載板與面板封裝、封測整合到終端AI晶片的供應鏈流程</desc>
+      <defs>
+        <marker id="chainArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- main horizontal spine -->
+      <text x="20" y="40" class="th">上游材料</text>
+      <rect x="20" y="55" width="150" height="60" fill="none" stroke="#8a8378" stroke-width="1"/>
+      <text x="95" y="90" text-anchor="middle" class="ts">台玻 · 富喬</text>
+
+      <line x1="170" y1="85" x2="220" y2="85" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <text x="220" y="40" class="th">GCS 成型</text>
+      <rect x="220" y="55" width="150" height="60" fill="none" stroke="#2d4a3a" stroke-width="1.5"/>
+      <text x="295" y="90" text-anchor="middle" class="ts">欣興 · 南電 · 景碩</text>
+
+      <line x1="370" y1="85" x2="420" y2="85" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <text x="420" y="40" class="th">封測整合</text>
+      <rect x="420" y="55" width="150" height="60" fill="none" stroke="#3a5f8a" stroke-width="1"/>
+      <text x="495" y="90" text-anchor="middle" class="ts">日月光 · 力成</text>
+
+      <line x1="570" y1="85" x2="620" y2="85" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <text x="620" y="40" class="th">終端 AI 晶片</text>
+      <rect x="620" y="55" width="150" height="60" fill="none" stroke="#8a8378" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="695" y="90" text-anchor="middle" class="ts">NVIDIA · Intel</text>
+
+      <!-- branch down to middle equipment layer -->
+      <line x1="295" y1="115" x2="295" y2="155" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+      <text x="305" y="140" class="ts">中游製程 ↓</text>
+
+      <!-- middle layer box -->
+      <rect x="60" y="155" width="880" height="180" fill="var(--paper)" stroke="var(--ink)" stroke-width="0.5" stroke-dasharray="2 3"/>
+      <text x="80" y="180" class="th">中游：TGV 與面板封裝製程設備</text>
+
+      <!-- step 1: laser modification -->
+      <rect x="80" y="200" width="160" height="100" fill="none" stroke="#b5572f" stroke-width="1.5"/>
+      <text x="160" y="225" text-anchor="middle" class="th">雷射改質/成孔</text>
+      <text x="160" y="250" text-anchor="middle" class="ts">蔚華科 · 群翊</text>
+      <text x="160" y="270" text-anchor="middle" class="ts">雷科</text>
+      <text x="160" y="293" text-anchor="middle" class="ts" style="font-size:10px;">TGV雷射改質+鑽孔</text>
+
+      <line x1="240" y1="250" x2="280" y2="250" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <!-- step 2: thinning/etching/cleaning -->
+      <rect x="280" y="200" width="160" height="100" fill="none" stroke="#a8791f" stroke-width="1.5"/>
+      <text x="360" y="225" text-anchor="middle" class="th">薄化/蝕刻/清洗</text>
+      <text x="360" y="250" text-anchor="middle" class="ts">悅城 · 弘塑</text>
+      <text x="360" y="270" text-anchor="middle" class="ts">辛耘</text>
+      <text x="360" y="293" text-anchor="middle" class="ts" style="font-size:10px;">玻璃減薄+化學蝕刻</text>
+
+      <line x1="440" y1="250" x2="480" y2="250" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <!-- step 3: AOI / metrology -->
+      <rect x="480" y="200" width="160" height="100" fill="none" stroke="#3a5f8a" stroke-width="1.5"/>
+      <text x="560" y="225" text-anchor="middle" class="th">AOI / 量測檢測</text>
+      <text x="560" y="250" text-anchor="middle" class="ts">牧德 · 東捷</text>
+      <text x="560" y="270" text-anchor="middle" class="ts">志聖(CoPoS)</text>
+      <text x="560" y="293" text-anchor="middle" class="ts" style="font-size:10px;">填孔/翹曲/孔徑量測</text>
+
+      <line x1="640" y1="250" x2="680" y2="250" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <!-- step 4: panel packaging -->
+      <rect x="680" y="200" width="240" height="100" fill="none" stroke="#2d4a3a" stroke-width="1.5"/>
+      <text x="800" y="225" text-anchor="middle" class="th">面板級封裝 FOPLP</text>
+      <text x="800" y="250" text-anchor="middle" class="ts">群創 · 正達 · 友達(待補充)</text>
+      <text x="800" y="270" text-anchor="middle" class="ts">力成(FOPLP+CPO)</text>
+      <text x="800" y="293" text-anchor="middle" class="ts" style="font-size:10px;">G3.5玻璃基板異質整合，TGV認證中</text>
+
+      <!-- arrow from middle layer back up to 封測整合 -->
+      <line x1="800" y1="200" x2="800" y2="160" stroke="var(--ink-soft)" stroke-width="1"/>
+      <line x1="800" y1="160" x2="500" y2="160" stroke="var(--ink-soft)" stroke-width="1"/>
+      <line x1="500" y1="160" x2="500" y2="120" stroke="var(--ink-soft)" stroke-width="1" marker-end="url(#chainArrow)"/>
+
+      <text x="80" y="325" class="ts" style="font-size:11px;">虛線框內為中游製程設備層，依製程順序由左至右排列；各環節公司同時對應前頁「個股總覽」分級</text>
+
+      <!-- bottom legend -->
+      <line x1="20" y1="365" x2="980" y2="365" stroke="var(--line)" stroke-width="0.5"/>
+      <text x="20" y="390" class="th">如何閱讀本圖</text>
+      <text x="20" y="415" class="ts">實線框：已有具體產品/出貨證據；虛線框：仍在認證/樣品/概念階段（如友達、終端晶片廠）</text>
+      <text x="20" y="438" class="ts">完整製程順序：上游材料 → GCS成型 → TGV雷射成孔/檢測 → 薄化/蝕刻/清洗 → AOI/量測檢測 → 面板封裝(FOPLP) → 封測整合 → 終端AI晶片</text>
+    </svg>
+    <div class="cap">圖：玻璃基板供應鏈流程示意（依製程順序排列，非公司持股或合作關係圖）</div>
+  </div>
+
+  <div class="chain" id="chainFlow"></div>
+</section>
+
+<section class="section" id="tiers">
+  <div class="section-head">
+    <span class="num mono">03</span>
+    <h2 class="serif">TGV 關聯度分級</h2>
+  </div>
+  <p class="section-sub">
+    多數被市場稱為「玻璃基板概念股」的公司，其實際成長動能主要來自 CoWoS、SoIC、LEAP、ABF 超級循環等
+    鄰近但不同的技術路徑。以下依「與 TGV/玻璃基板的實際關聯強度」分為四級。
+  </p>
+
+  <div class="tier-list">
+    <div class="tier-item t1">
+      <div class="tier-num">
+        <div class="roman">I</div>
+        <div class="meaning mono">核心受惠</div>
+      </div>
+      <div class="tier-body">
+        <h3>TGV / 玻璃基板直接相關</h3>
+        <p>目前唯一有一手資料佐證、直接做 TGV 製程設備或檢測的標的</p>
+      </div>
+      <div class="tier-stocks">
+        <span class="stk" onclick="sendPrompt('詳細介紹蔚華科(3055)的TGV檢測設備')">蔚華科 3055</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹東捷(8064)的玻璃基板相關業務')">東捷 8064</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹群創(3481)在玻璃基板的角色')">群創 3481</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹群翊(6664)的TGV設備布局')">群翊 6664</span>
+      </div>
+    </div>
+    <div class="tier-item t2">
+      <div class="tier-num">
+        <div class="roman">II</div>
+        <div class="meaning mono">官方確認方向</div>
+      </div>
+      <div class="tier-body">
+        <h3>未來方向確認，主力為鄰近技術</h3>
+        <p>公司已公開承認布局玻璃基板，但目前營收主力來自 ABF 超級循環 / CoWoS 等鄰近技術</p>
+      </div>
+      <div class="tier-stocks">
+        <span class="stk" onclick="sendPrompt('詳細介紹欣興(3037)的ABF業務與Glass Core研發進度')">欣興 3037</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹南電(8046)的ABF業務展望')">南電 8046</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹志聖(2467)的CoWoS與CoPoS布局')">志聖 2467</span>
+      </div>
+    </div>
+    <div class="tier-item t3">
+      <div class="tier-num">
+        <div class="roman">III</div>
+        <div class="meaning mono">路徑不同</div>
+      </div>
+      <div class="tier-body">
+        <h3>先進封裝趨勢受惠，技術路徑與 TGV 不同</h3>
+        <p>受惠於 CoWoS / SoIC / LEAP / FOPLP 等先進封裝趨勢，但核心成長動能與 TGV 無直接關聯</p>
+      </div>
+      <div class="tier-stocks">
+        <span class="stk" onclick="sendPrompt('詳細介紹弘塑(3131)的CoWoS與Panel-level packaging布局')">弘塑 3131</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹日月光投控(3711)的LEAP先進封裝進展')">日月光 3711</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹辛耘(3583)的先進封裝設備布局')">辛耘 3583</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹牧德(3563)的PCB與半導體檢測業務')">牧德 3563</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹力成(6239)的FOPLP與CPO布局')">力成 6239</span>
+      </div>
+    </div>
+    <div class="tier-item t4">
+      <div class="tier-num">
+        <div class="roman">IV</div>
+        <div class="meaning mono">間接關聯</div>
+      </div>
+      <div class="tier-body">
+        <h3>材料面廣泛受惠(非 TGV 專屬)</h3>
+        <p>受惠於 AI 伺服器材料升級大趨勢，玻璃核心基板本身仍待評估</p>
+      </div>
+      <div class="tier-stocks">
+        <span class="stk" onclick="sendPrompt('詳細介紹台玻(1802)的玻纖布業務與玻璃基板布局')">台玻 1802</span>
+        <span class="stk" onclick="sendPrompt('詳細介紹富喬(1815)的玻纖布業務與供需狀況')">富喬 1815</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="stocks">
+  <div class="section-head">
+    <span class="num mono">04</span>
+    <h2 class="serif">核心個股快覽</h2>
+  </div>
+  <p class="section-sub">17檔個股完整分析，依TGV關聯度分四級，含「概念釐清」標註</p>
+
+  <div class="card-grid" id="stockGrid"></div>
+
+  <div style="text-align:center; margin:32px 0;">
+    <a href="stocks.html" style="display:inline-block; border:1px solid var(--ink); padding:14px 32px; font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:2px; color:var(--ink); text-decoration:none; transition:all .15s;" onmouseover="this.style.background='var(--ink)'; this.style.color='var(--paper)';" onmouseout="this.style.background=''; this.style.color='var(--ink)';">
+      查看完整個股總覽 (17檔) →
+    </a>
+  </div>
+
+  <div class="note-box">
+    <div class="label">關於本指南</div>
+    <p>
+      所有分級判斷皆基於公開法人報告、公司法說會紀錄與一手座談 memo，
+      力求「資訊正確優先」——市場熱度與真實關聯度經常脫鉤，本指南目的是幫助讀者建立準確的時間軸認知。
+    </p>
+  </div>
+</section>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+<script>
+const chainData = [
+  {idx:'01', name:'上游材料', stocks:['台玻 1802','富喬 1815'], prompt:'詳細介紹玻璃基板上游材料供應鏈(台玻、富喬)'},
+  {idx:'02', name:'GCS 成型', stocks:['欣興 3037','南電 8046'], prompt:'詳細介紹GCS成型階段的個股(欣興、南電)'},
+  {idx:'03', name:'TGV 雷射成孔/檢測', stocks:['蔚華科 3055','群翊 6664','雷科 6207'], prompt:'詳細介紹TGV雷射成孔/檢測設備商(蔚華科、群翊、雷科)'},
+  {idx:'04', name:'蝕刻/清洗/檢測', stocks:['東捷 8064','悅城 6405','正達 3149'], prompt:'詳細介紹蝕刻/清洗/檢測環節的個股(東捷、悅城、正達)'},
+  {idx:'05', name:'下游載板/封裝', stocks:['景碩 3189','群創 3481'], prompt:'詳細介紹下游載板/封裝環節的個股(景碩、群創)'},
+  {idx:'06', name:'封測整合', stocks:['日月光 3711','力成 6239'], prompt:'詳細介紹封測整合環節的個股(日月光、力成)'},
+  {idx:'07', name:'終端 AI 晶片', stocks:['NVIDIA','Intel'], prompt:'詳細介紹終端AI晶片廠(NVIDIA、Intel)在玻璃基板的角色'}
+];
+const chainEl = document.getElementById('chainFlow');
+chainData.forEach(s=>{
+  const div = document.createElement('div');
+  div.className = 'chain-node';
+  div.innerHTML = `<div class="idx mono">${s.idx}</div><div class="name">${s.name}</div><div class="stocks mono">${s.stocks.join('<br>')}</div>`;
+  div.onclick = ()=>sendPrompt(s.prompt);
+  chainEl.appendChild(div);
+});
+
+const stockData = [
+  {tier:'t1', badge:'TIER I', name:'蔚華科', code:'3055', role:'非破壞性TGV雷射改質檢測系統(SP8000G)，覆蓋雷射改質→蝕刻成孔→金屬化全製程。', meta:[['受惠純度','核心受惠'],['時程','已推出，待補導入']], prompt:'詳細介紹蔚華科(3055)的TGV檢測設備SP8000G'},
+  {tier:'t1', badge:'TIER I', name:'東捷', code:'8064', role:'FOPLP一站式設備(AOI+雷射+玻璃載板切割TGV及修補)，群創供應鏈夥伴。', meta:[['股價漲幅(YTD)','+150.5%'],['營收YoY','+30.3%']], prompt:'詳細介紹東捷(8064)的FOPLP與玻璃基板設備業務'},
+  {tier:'t1', badge:'TIER I', name:'群創', code:'3481', role:'FOPLP面板級封裝，G3.5玻璃基板異質整合，Chip-First已量產(月產4000萬顆)。', meta:[['量產狀態','Chip-First已量產'],['TGV/RDL','認證中']], warn:'2025本業淨損41.6億，獲利主要來自售廠(含售日月光148.5億)', prompt:'詳細介紹群創(3481)的玻璃基板異質整合與財務狀況'},
+  {tier:'t1', badge:'TIER I', name:'群翊', code:'6664', role:'TGV領域耕耘超過6年，涵蓋玻璃核心載板、玻璃中介層、TGV金屬化、RDL線路；展示玻璃基板塗佈/壓膜/乾燥全線方案。', meta:[['2026F EPS','17.31元'],['新產能','2028年開出']], prompt:'詳細介紹群翊(6664)的TGV與玻璃基板設備布局'},
+  {tier:'t2', badge:'TIER II', name:'欣興', code:'3037', role:'IC載板龍頭，ASIC市占超70%；Intel Glass Core研發夥伴，但官方定調短期內不足以取代ABF。', meta:[['2026稼動率','90%'],['ABF產能','年增40%']], warn:'官方立場：Glass Core仍需長時間驗證', prompt:'詳細介紹欣興(3037)的ABF業務與Glass Core研發進度'},
+  {tier:'t2', badge:'TIER II', name:'南電', code:'8046', role:'ABF載板二哥，受惠ABF景氣循環初期、AI需求量增+漲價；玻璃基板列觀察名單。', meta:[['2026F EPS','12.85元'],['2027F EPS','26.26元']], prompt:'詳細介紹南電(8046)的ABF業務展望與獲利預估'},
+  {tier:'t2', badge:'TIER II', name:'志聖', code:'2467', role:'CoWoS/SoIC/WMCM/CoPoS設備(毛利率48%)+PCB濕製程；CoPoS為隨製程推進的未來角色。', meta:[['2026F EPS','15.07元'],['半導體營收占比','45%+']], prompt:'詳細介紹志聖(2467)的CoWoS與CoPoS設備布局'},
+  {tier:'t3', badge:'TIER III', name:'弘塑', code:'3131', role:'CoWoS濕製程設備龍頭(台積電市占50%)，下階段成長引擎為SoIC+Panel-level packaging。', meta:[['2026-28營收CAGR','預估28%'],['Panel-level','2027認列']], prompt:'詳細介紹弘塑(3131)的CoWoS與Panel-level packaging布局'},
+  {tier:'t3', badge:'TIER III', name:'日月光投控', code:'3711', role:'封測龍頭，LEAP/類CoWoS先進封裝主力；面板級封裝試產線2027小量產。', meta:[['LEAP 2026','35億美元'],['LEAP 2027','54.4億美元+']], prompt:'詳細介紹日月光投控(3711)的LEAP先進封裝進展'},
+  {tier:'t3', badge:'TIER III', name:'牧德', code:'3563', role:'PCB AOI檢測龍頭(客戶含欣興)+半導體CoWoS檢測新動能(與日月光合作)。', meta:[['2026F EPS','25.22元'],['2027F EPS','42.82元']], prompt:'詳細介紹牧德(3563)的PCB與半導體檢測業務'},
+  {tier:'t4', badge:'TIER IV', name:'台玻', code:'1802', role:'Low DK/Low CTE玻纖布，國內唯一可量產Low DK廠商，訂單能見度至2027；亦布局玻璃基板，搭CoPoS題材。', meta:[['2026F EPS','1.66元'],['2027F EPS','3.49元']], warn:'連續4年未發放股利，PBR處歷史中上緣', prompt:'詳細介紹台玻(1802)的玻纖布業務與玻璃基板布局'},
+  {tier:'t4', badge:'TIER IV', name:'富喬', code:'1815', role:'Low CTE玻纖布(IC載板增層材料)+Low Dk玻纖布(AI伺服器板材升級)，訂單外溢自日東紡。', meta:[['2026/27營收YoY','+76%'],['供需緊缺','延續至2027H2']], prompt:'詳細介紹富喬(1815)的玻纖布業務與供需狀況'}
+];
+const grid = document.getElementById('stockGrid');
+stockData.forEach(s=>{
+  const div = document.createElement('div');
+  div.className = `stock-card ${s.tier}`;
+  let metaHtml = s.meta.map(m=>`<div><span>${m[0]}</span> <span class="v">${m[1]}</span></div>`).join('');
+  div.innerHTML = `
+    <div class="badge mono">${s.badge}</div>
+    <div><span class="sname">${s.name}</span><span class="scode">${s.code}</span></div>
+    <div class="srole">${s.role}</div>
+    <div class="smeta">${metaHtml}</div>
+    ${s.warn ? `<div class="warn">概念釐清：${s.warn}</div>` : ''}
+  `;
+  div.onclick = ()=>sendPrompt(s.prompt);
+  grid.appendChild(div);
+});
+
+function sendPrompt(text){
+  if(window.parent) window.parent.postMessage({type:'sendPrompt', text:text}, '*');
+  console.log('sendPrompt:', text);
+}
+</script>
+
+</body>
+</html>

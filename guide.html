@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>選股指南 — 玻璃基板產業全指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --paper2:#efe9dd;
+  --ink:#1d1b18;
+  --ink-soft:#5c574e;
+  --line:#d8d0c2;
+  --green:#2d4a3a;
+  --green-soft:#e3ebe5;
+  --terra:#b5572f;
+  --terra-soft:#f5e6dd;
+  --amber:#9c7a2e;
+  --amber-soft:#f6ecd9;
+  --blue:#3a5f8a;
+  --blue-soft:#e6ecf2;
+  --gray:#8a8378;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Sans TC', sans-serif;
+  line-height:1.85;
+  font-size:16px;
+}
+.serif{font-family:'Source Serif 4', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.masthead{
+  border-bottom:3px solid var(--ink);
+  padding:18px 32px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:10px;
+}
+.masthead .title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:20px;
+  letter-spacing:1px;
+}
+.masthead .issue{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+  letter-spacing:1px;
+}
+nav{
+  border-bottom:1px solid var(--line);
+  padding:10px 32px;
+  display:flex; gap:24px; flex-wrap:wrap;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+}
+nav a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  letter-spacing:1px;
+  padding-bottom:2px;
+  border-bottom:1px solid transparent;
+  transition:all .15s;
+}
+nav a:hover{color:var(--terra); border-color:var(--terra);}
+nav a.current{color:var(--green); border-color:var(--green);}
+
+.pagehead{
+  max-width:900px; margin:0 auto;
+  padding:56px 32px 32px;
+}
+.pagehead .kicker{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:18px;
+  display:flex; align-items:center; gap:10px;
+}
+.pagehead .kicker::before{
+  content:''; display:inline-block;
+  width:24px; height:1px; background:var(--terra);
+}
+.pagehead h1{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(28px, 5vw, 44px);
+  line-height:1.3;
+}
+.pagehead .lead{
+  margin-top:18px;
+  font-size:16px;
+  color:var(--ink-soft);
+}
+
+.toc{
+  max-width:900px; margin:0 auto 48px;
+  padding:0 32px;
+}
+.toc-box{
+  border:1px solid var(--ink);
+  padding:18px 24px;
+}
+.toc-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--ink-soft); margin-bottom:10px;
+}
+.toc-box ul{list-style:none; display:grid; grid-template-columns:repeat(2, 1fr); gap:0;}
+.toc-box li{font-size:14px; padding:4px 0;}
+.toc-box a{color:var(--ink); text-decoration:none; border-bottom:1px solid transparent;}
+.toc-box a:hover{border-color:var(--terra); color:var(--terra);}
+.toc-box .n{
+  font-family:'IBM Plex Mono', monospace;
+  color:var(--terra); font-size:12px; margin-right:8px;
+}
+@media (max-width:600px){.toc-box ul{grid-template-columns:1fr;}}
+
+article{
+  max-width:900px; margin:0 auto;
+  padding:0 32px 80px;
+}
+.chapter{
+  padding:48px 0;
+  border-top:1px solid var(--line);
+}
+.chapter:first-child{border-top:none;}
+.chapter-head{
+  display:flex; align-items:baseline; gap:14px;
+  margin-bottom:8px;
+}
+.chapter-head .num{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px; color:var(--terra);
+  letter-spacing:2px;
+}
+.chapter-head h2{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(22px,3.5vw,30px);
+}
+.chapter p{font-size:15px; margin:16px 0; max-width:760px;}
+.chapter h3{
+  font-family:'Source Serif 4', serif;
+  font-weight:600; font-size:18px;
+  margin:28px 0 12px;
+}
+.chapter b{font-weight:700;}
+
+/* === formula box === */
+.formula{
+  border:1px solid var(--ink);
+  padding:32px;
+  margin:28px 0;
+  text-align:center;
+  background:var(--paper2);
+}
+.formula .eq{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:24px;
+  margin-bottom:8px;
+}
+.formula .eq .x{color:var(--terra); margin:0 12px;}
+.formula .sub{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px; color:var(--ink-soft);
+}
+
+/* === 2x2 quadrant === */
+.quadrant{
+  display:grid;
+  grid-template-columns:140px 1fr 1fr;
+  grid-template-rows:auto 1fr 1fr;
+  border:1px solid var(--ink);
+  margin:28px 0;
+  font-size:13px;
+}
+.quadrant .corner{border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+.quadrant .colhead{
+  padding:12px; text-align:center;
+  font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px;
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  background:var(--ink); color:var(--paper);
+}
+.quadrant .colhead:last-child{border-right:none;}
+.quadrant .rowhead{
+  padding:12px; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:1px;
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  background:var(--ink); color:var(--paper);
+}
+.quadrant .cell{
+  padding:18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.quadrant .cell:last-child, .quadrant .rowhead:last-of-type + .cell{border-right:none;}
+.quadrant .cell.best{background:var(--green-soft);}
+.quadrant .cell.best .ctitle{color:var(--green);}
+.quadrant .cell.worst{background:var(--terra-soft);}
+.quadrant .cell.worst .ctitle{color:var(--terra);}
+.quadrant .ctitle{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:14px; margin-bottom:6px;
+}
+.quadrant .cdesc{font-size:12px; color:var(--ink-soft); line-height:1.7;}
+@media (max-width:640px){
+  .quadrant{grid-template-columns:80px 1fr 1fr; font-size:12px;}
+  .quadrant .cell{padding:12px;}
+}
+
+/* === data table === */
+table.data{
+  width:100%;
+  border:1px solid var(--ink);
+  margin:24px 0;
+  font-size:13px;
+  border-collapse:collapse;
+}
+table.data th{
+  background:var(--ink); color:var(--paper);
+  font-family:'IBM Plex Mono', monospace;
+  font-weight:400; letter-spacing:1px;
+  padding:10px 14px; text-align:left;
+  font-size:12px;
+}
+table.data td{
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+  vertical-align:top;
+}
+table.data td:last-child{border-right:none;}
+table.data tr:last-child td{border-bottom:none;}
+table.data td.num{font-family:'IBM Plex Mono', monospace; font-weight:500;}
+table.data td.highlight{color:var(--green); font-weight:500;}
+table.data td.warn-cell{color:var(--terra);}
+@media (max-width:640px){
+  table.data{font-size:11.5px;}
+  table.data th, table.data td{padding:8px 8px;}
+}
+
+/* === timeline labels === */
+.label-row{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:0;
+  border:1px solid var(--ink);
+  margin:28px 0;
+}
+.label-cell{
+  padding:22px 20px;
+  border-right:1px solid var(--line);
+  text-align:center;
+}
+.label-cell:last-child{border-right:none;}
+.label-cell .year{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:26px;
+  color:var(--green);
+}
+.label-cell .what{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:15px;
+  margin:6px 0;
+}
+.label-cell .who{
+  font-size:12px; color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+}
+@media (max-width:640px){
+  .label-row{grid-template-columns:1fr;}
+  .label-cell{border-right:none; border-bottom:1px solid var(--line);}
+  .label-cell:last-child{border-bottom:none;}
+}
+
+/* === risk dashboard === */
+.risk-list{margin:28px 0;}
+.risk-item{
+  display:grid;
+  grid-template-columns:36px 1fr 1fr;
+  border-top:1px solid var(--ink);
+  font-size:13px;
+}
+.risk-item:last-child{border-bottom:1px solid var(--ink);}
+.risk-num{
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:18px;
+  color:var(--terra);
+  border-right:1px solid var(--line);
+}
+.risk-body{padding:16px 20px; border-right:1px solid var(--line);}
+.risk-body .rtitle{font-family:'Source Serif 4', serif; font-weight:700; font-size:15px; margin-bottom:4px;}
+.risk-body .rwatch{font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+.risk-impact{padding:16px 20px; font-size:12.5px; color:var(--ink-soft); display:flex; align-items:center;}
+@media (max-width:640px){
+  .risk-item{grid-template-columns:32px 1fr;}
+  .risk-impact{grid-column:1/-1; border-right:none; border-top:1px solid var(--line);}
+  .risk-body{border-right:none;}
+}
+
+/* === alert / note boxes === */
+.alert-box{
+  border-left:3px solid var(--terra);
+  background:var(--terra-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.alert-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+.alert-box p{font-size:14px; color:var(--ink); margin:0;}
+
+.note-box{
+  border-left:3px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 24px;
+  margin:28px 0;
+}
+.note-box .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.note-box p{font-size:14px; color:var(--ink); margin:0;}
+
+/* === qa box === */
+.qa-box{
+  border:1px solid var(--ink);
+  margin:28px 0;
+}
+.qa-box .qa-item{
+  padding:18px 24px;
+  border-bottom:1px solid var(--line);
+}
+.qa-box .qa-item:last-child{border-bottom:none;}
+.qa-box .q{
+  font-family:'Source Serif 4', serif;
+  font-weight:700; font-size:15px;
+  margin-bottom:8px;
+}
+.qa-box .q::before{
+  content:'Q  ';
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:2px;
+  color:var(--terra);
+}
+.qa-box .a{
+  font-size:14px; color:var(--ink);
+  padding-left:20px;
+  border-left:2px solid var(--line);
+}
+
+/* === final principle === */
+.final-principle{
+  border:2px solid var(--ink);
+  padding:36px;
+  margin:32px 0;
+  text-align:center;
+}
+.final-principle .label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px; letter-spacing:3px;
+  color:var(--terra);
+  margin-bottom:14px;
+}
+.final-principle p{
+  font-family:'Source Serif 4', serif;
+  font-size:20px; font-weight:600;
+  line-height:1.6; max-width:none;
+}
+.final-principle b{color:var(--green);}
+
+.pager{
+  max-width:900px; margin:0 auto;
+  padding:40px 32px 0;
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:32px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:13px;
+}
+.pager a{
+  color:var(--ink); text-decoration:none;
+  border:1px solid var(--ink);
+  padding:10px 18px;
+  transition:all .15s;
+}
+.pager a:hover{background:var(--ink); color:var(--paper);}
+.pager .next{margin-left:auto;}
+
+footer{
+  border-top:3px solid var(--ink);
+  padding:32px;
+  text-align:center;
+  color:var(--ink-soft);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-top:60px;
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="title">玻璃基板產業全指南</div>
+  <div class="issue mono">ISSUE 01 · 2026Q2 · 台股供應鏈解析</div>
+</div>
+<nav>
+  <a href="index.html">總覽</a>
+  <a href="principle-a.html">原理篇A</a>
+  <a href="principle-b.html">原理篇B</a>
+  <a href="stocks.html">個股總覽</a>
+  <a href="guide.html" class="current">選股指南</a>
+  <a href="glossary.html">詞彙表</a>
+  <a href="disclaimer.html">免責聲明</a>
+</nav>
+
+<div class="pagehead">
+  <div class="kicker">選股指南 — 怎麼用這份名單</div>
+  <h1>你買的是哪個時間軸的故事？</h1>
+  <p class="lead">
+    讀完原理篇與個股總覽後，最重要的問題不是「該不該追」，而是「你買進的理由對應的是2026、2027，還是2029？」
+    本頁提供一個簡單的選股核心公式、辨別合理預期與過度炒作的方法，以及五項持續追蹤的風險指標。
+  </p>
+</div>
+
+<div class="toc">
+  <div class="toc-box">
+    <div class="label">本頁目錄</div>
+    <ul>
+      <li><span class="n">01</span><a href="#formula">選股核心公式</a></li>
+      <li><span class="n">02</span><a href="#distinguish">合理預期 vs 過度炒作</a></li>
+      <li><span class="n">03</span><a href="#timeline-labels">三層時間軸標籤</a></li>
+      <li><span class="n">04</span><a href="#precedent">產業先例：題材與量產的時間差</a></li>
+      <li><span class="n">05</span><a href="#risk">風險觀察儀表板</a></li>
+      <li><span class="n">06</span><a href="#faq">為什麼法說會不提玻璃基板？</a></li>
+    </ul>
+  </div>
+</div>
+
+<article>
+
+  <section class="chapter" id="formula">
+    <div class="chapter-head">
+      <span class="num mono">01</span>
+      <h2>選股核心公式</h2>
+    </div>
+    <p>
+      面對一檔「玻璃基板概念股」，最重要的兩個問題分開來看：
+      它有沒有實質訂單與客戶（未來題材卡位力），以及它的本業能不能撐到題材兌現的那一天（現有本業支撐力）。
+    </p>
+
+    <div class="formula">
+      <div class="eq">未來題材卡位力 <span class="x">×</span> 現有本業支撐力</div>
+      <div class="sub">(有沒有實質訂單/客戶) × (本業EPS能否撐到2027)</div>
+    </div>
+
+    <h3>兩個維度交叉，產生四種狀況</h3>
+    <div class="quadrant">
+      <div class="corner"></div>
+      <div class="colhead">本業支撐力強</div>
+      <div class="colhead">本業支撐力弱</div>
+
+      <div class="rowhead">題材<br>卡位力強</div>
+      <div class="cell best">
+        <div class="ctitle">最佳</div>
+        <div class="cdesc">能撐過2026震盪，等到2027放量；本業現金流+未來題材兩者兼具</div>
+      </div>
+      <div class="cell">
+        <div class="ctitle">股價彈性大但回檔快</div>
+        <div class="cdesc">適合短線；題材消退或市場轉向時，缺乏本業支撐，跌幅可能很深</div>
+      </div>
+
+      <div class="rowhead">題材<br>卡位力弱</div>
+      <div class="cell">
+        <div class="ctitle">穩定但無爆發力</div>
+        <div class="cdesc">本業EPS可預期成長，但玻璃基板題材對股價的邊際貢獻有限</div>
+      </div>
+      <div class="cell worst">
+        <div class="ctitle">風險最高</div>
+        <div class="cdesc">全靠未來題材，本業虧損，題材消退時風險最高——對應到本網站第一級中財務面需特別注意的個股</div>
+      </div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-item">
+        <div class="q">現在應該買 TIER I 還是 TIER II？</div>
+        <div class="a">這個問題沒有統一答案，因為兩者買的是不同的時間軸。TIER I（蔚華科、東捷、群翊等設備商）的成長動能在 2026 年就已開始，訂單能見度相對明確，但市場往往提前反映，追高時要留意漲幅是否已過大。TIER II（欣興、南電等載板廠）目前主力還是 ABF 超級循環，玻璃基板要到 2027H2 才會開始貢獻，等待期間有本業 EPS 當緩衝，適合在 ABF 景氣循環末段、市場對玻璃題材降溫時分批布局。簡單說：想買確定性高的短期成長就看 TIER I；願意等兩年、換取更大的時間複利空間就看 TIER II。兩者適合的持有心態不同，不要拿同一把尺去量。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="distinguish">
+    <div class="chapter-head">
+      <span class="num mono">02</span>
+      <h2>合理預期 vs 過度炒作：辨別表</h2>
+    </div>
+    <p>
+      與其問「這支股票會不會漲」，先問「市場現在反映的，是合理的預期，還是過度的題材炒作」。
+    </p>
+
+    <table class="data">
+      <tr><th>合理的預期反映</th><th>過度的題材炒作</th></tr>
+      <tr>
+        <td class="highlight">公司有實質訂單、已送樣、客戶名單具體</td>
+        <td class="warn-cell">公司只是「規劃布局」、「研發中」、無實質訂單</td>
+      </tr>
+      <tr>
+        <td class="highlight">現有業務的本業EPS能撐住等待期</td>
+        <td class="warn-cell">全靠未來題材，本業虧損</td>
+      </tr>
+      <tr>
+        <td class="highlight">設備商「設備出貨在即」</td>
+        <td class="warn-cell">載板廠「玻璃載板2028才會貢獻營收」但本益比已給到50倍</td>
+      </tr>
+    </table>
+
+    <div class="note-box">
+      <div class="label">如何套用</div>
+      <p>
+        本頁不對個股做「合理 vs 炒作」的逐股判定——這需要即時股價與本益比，而本網站刻意不追蹤這類會快速變動的數據。
+        把上表當作一個框架，搭配
+        <a href="stocks.html" style="color:var(--green);">個股總覽</a>
+        裡每檔的「角色/受惠純度/時程」自行套用即可。
+      </p>
+    </div>
+  </section>
+
+  <section class="chapter" id="timeline-labels">
+    <div class="chapter-head">
+      <span class="num mono">03</span>
+      <h2>三層時間軸標籤</h2>
+    </div>
+    <p>
+      這是整個選股指南最重要的概念，呼應
+      <a href="principle-a.html" style="color:var(--green);">原理篇A</a>
+      的「名詞辨正」——投資前先確認你買的是哪個故事。混淆這三個時間軸，是這波最容易踩的雷。
+    </p>
+
+    <div class="label-row">
+      <div class="label-cell">
+        <div class="year">2026</div>
+        <div class="what">TGV 設備商</div>
+        <div class="who">鈦昇 · 群翊 · 志聖 · 辛耘</div>
+        <p style="font-size:12px; margin-top:8px;">當年就有營收，訂單明確，但漲幅可能已大，追高需嚴控部位</p>
+      </div>
+      <div class="label-cell">
+        <div class="year">2027H2</div>
+        <div class="what">GCS 載板廠</div>
+        <div class="who">欣興 · 南電</div>
+        <p style="font-size:12px; margin-top:8px;">起貢獻；現有ABF業務超級循環撐底，回檔分批是較舒服的進場方式</p>
+      </div>
+      <div class="label-cell">
+        <div class="year">2029+</div>
+        <div class="what">玻璃中介層</div>
+        <div class="who">概念階段</div>
+        <p style="font-size:12px; margin-top:8px;">至少要等2029，目前屬於最早期卡位，波動風險最高</p>
+      </div>
+    </div>
+
+    <div class="qa-box">
+      <div class="qa-item">
+        <div class="q">題材已經炒這麼高了，現在進場還有空間嗎？</div>
+        <div class="a">這個問題本網站無法回答——因為「空間」取決於即時股價與本益比，而這份指南刻意不追蹤會快速變動的市價資訊。但有一個框架值得參考：從歷史先例看，類似的技術題材（CPO、Mini LED、SiC）從題材發動到真正量產平均有 2-4 年的時間差，市場往往在量產前 6-12 個月出現「消息面兌現 → 資金輪動」的換手，題材股在此前後的波動都很大。比「現在進不進」更重要的問題是：你的持有心態跟這個時間軸匹配嗎？如果答案是肯定的，回檔分批比追高一次更能承受震盪。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="precedent">
+    <div class="chapter-head">
+      <span class="num mono">04</span>
+      <h2>產業先例參考：題材與量產的時間差是否合理？</h2>
+    </div>
+    <p>
+      科技股的本質是「貼現未來現金流」，題材提前反映是正常現象，但要看時間差是否在合理範圍。
+      下表用三個過去的技術題材週期作對照：
+    </p>
+
+    <table class="data">
+      <tr><th>技術題材</th><th>題材發動</th><th>真正放量</th><th>時間差</th></tr>
+      <tr><td>CPO 共封裝光學</td><td class="num">2023-2024</td><td class="num">2026-2027</td><td class="num">約2-3年</td></tr>
+      <tr><td>Mini LED</td><td class="num">2018</td><td class="num">2022</td><td class="num">約4年</td></tr>
+      <tr><td>SiC 第三代半導體</td><td class="num">2020</td><td class="num">2023-2024</td><td class="num">約3-4年</td></tr>
+      <tr><td class="highlight">TGV 玻璃基板</td><td class="num highlight">2025-2026</td><td class="num highlight">2027-2028</td><td class="num highlight">約2年（屬合理範圍）</td></tr>
+    </table>
+
+    <p style="font-size:13px; color:var(--ink-soft);">
+      以歷史先例來看，TGV目前「題材先發、量產在後」的約2年時間差，落在過去類似題材的合理範圍內——
+      這不代表股價不會過熱，但至少結構上不是「無中生有」的題材。
+    </p>
+  </section>
+
+  <section class="chapter" id="risk">
+    <div class="chapter-head">
+      <span class="num mono">05</span>
+      <h2>風險觀察儀表板：五項持續追蹤指標</h2>
+    </div>
+    <p>
+      以下五項是接下來1-2年最值得持續關注的變數，任何一項出現重大轉折，都可能改變整個時間軸的假設。
+    </p>
+
+    <div class="risk-list">
+      <div class="risk-item">
+        <div class="risk-num serif">1</div>
+        <div class="risk-body">
+          <div class="rtitle">Intel 14A/18A 良率不如預期</div>
+          <div class="rwatch">觀察：Intel季報、客戶(NVIDIA Feynman)訂單動向</div>
+        </div>
+        <div class="risk-impact">玻璃+EMIB最大用戶不行→設備商訂單延後1-2年</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-num serif">2</div>
+        <div class="risk-body">
+          <div class="rtitle">NVIDIA Rubin Ultra 改用 CoPoS(矽+大板)</div>
+          <div class="rwatch">觀察：台積電法說會、CoWoS 9.5x進度</div>
+        </div>
+        <div class="risk-impact">玻璃路線變成次要選項，TAM大幅縮水</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-num serif">3</div>
+        <div class="risk-body">
+          <div class="rtitle">玻璃 SeWaRe 微裂紋良率拉升失敗</div>
+          <div class="rwatch">觀察：Intel/三星量產時程是否延後；學術會議良率數據</div>
+        </div>
+        <div class="risk-impact">2027量產延後到2028中以後</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-num serif">4</div>
+        <div class="risk-body">
+          <div class="rtitle">中國廠商(BOE)價格戰</div>
+          <div class="rwatch">觀察：BOE 2027量產進度、單片報價</div>
+        </div>
+        <div class="risk-impact">設備商毛利受壓縮、台廠載板訂單流失</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-num serif">5</div>
+        <div class="risk-body">
+          <div class="rtitle">AI CapEx 週期回落</div>
+          <div class="rwatch">觀察：雲端業者Capex指引、NVIDIA訂單能見度</div>
+        </div>
+        <div class="risk-impact">整體先進封裝需求降溫，玻璃題材冷卻</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="faq">
+    <div class="chapter-head">
+      <span class="num mono">06</span>
+      <h2>為什麼很多「玻璃基板概念股」的法說會根本沒提到玻璃基板？</h2>
+    </div>
+    <p>
+      整理完17檔個股的一手法說資料後，這是本網站最重要的發現：
+      <b>幾乎沒有一份一手法說資料把「玻璃基板/TGV」當作核心成長故事。</b>
+      真正直接談到玻璃基板的，只有蔚華科(直接做TGV檢測設備)、東捷(FOPLP含TGV玻璃載板切割)，
+      以及欣興/景碩等公司法說中提到的"Glass Core"——而且後者的官方定調普遍是
+      <b>「未來方向，短期不會取代ABF」</b>，措辭相當保守。
+    </p>
+
+    <div class="alert-box">
+      <div class="label">核心解釋</div>
+      <p>
+        先進封裝(CoWoS / SoIC / LEAP / FOPLP / ABF超級循環)是更大、更確定的近期趨勢；
+        玻璃基板/TGV是其中一個尚未兌現的「未來選項」。媒體常將整個先進封裝族群統稱為
+        「玻璃基板概念股」，但一手法人資料顯示兩者的證據基礎差距很大。
+      </p>
+    </div>
+
+    <h3>TGV關聯度的直接證據排序</h3>
+    <p>整理過程中，按與TGV/玻璃基板直接證據強度排序，大致如下：</p>
+    <table class="data">
+      <tr><th>排序</th><th>個股</th><th>直接證據</th></tr>
+      <tr><td class="num">1</td><td>蔚華科 3055</td><td class="highlight">直接做TGV雷射改質檢測設備——最直接</td></tr>
+      <tr><td class="num">2</td><td>東捷 8064</td><td class="highlight">FOPLP一站式設備含「玻璃載板切割(TGV)及修補」，群創供應鏈夥伴</td></tr>
+      <tr><td class="num">3</td><td>群創 3481 / 正達 3149</td><td>FOPLP/載板用玻璃基板，TGV部分仍認證/樣品階段</td></tr>
+      <tr><td class="num">4</td><td>欣興 3037 / 景碩 3189</td><td>Glass Core為「未來技術方向」，官方確認但保守</td></tr>
+      <tr><td class="num">5</td><td>志聖 2467</td><td>CoPoS「隨製程推進」的未來角色</td></tr>
+      <tr><td class="num">6</td><td>弘塑 / 日月光 / 辛耘 / 牧德 / 力成</td><td class="warn-cell">成長動能(SoIC/LEAP/CoWoS/PCB AOI)與TGV路徑不同</td></tr>
+    </table>
+
+    <p>
+      這個排序本身就是一張很實用的速查表——當你看到一篇文章把某檔股票歸為「玻璃基板概念股」，
+      可以先查它在這張表的位置，再決定要不要進一步研究。
+    </p>
+  </section>
+
+  <div class="final-principle">
+    <div class="label">最後一個原則</div>
+    <p>
+      與其執著於「現在該不該追」，不如先搞清楚你買的是哪個時間軸的故事——
+      <b>設備商買的是2026</b>，<b>載板廠買的是2027</b>，<b>玻璃中介層概念買的是2029</b>。
+    </p>
+  </div>
+
+</article>
+
+<div class="pager">
+  <a href="stocks.html">← 個股總覽</a>
+  <a class="next" href="glossary.html">詞彙表 →</a>
+</div>
+
+<footer>
+  玻璃基板產業全指南 — DATA AS OF 2026 Q2 — 本網站僅供資訊整理，不構成投資建議
+</footer>
+
+</body>
+</html>
